@@ -65,6 +65,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og.jpg"],
   },
+  // Proves to Google Search Console that this site belongs to Cherish.
+  verification: {
+    google: "aPs8EAi0iiJBY4tLGcWJGLT44vxaaRJexOfD5Fgh494",
+  },
 };
 
 export default function RootLayout({
