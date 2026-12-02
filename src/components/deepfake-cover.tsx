@@ -151,19 +151,25 @@ export function DeepfakeCover() {
           </clipPath>
         </defs>
 
-        <rect
-          x={TILE.x}
-          y={TILE.y}
-          width={TILE.w}
-          height={TILE.h}
-          rx={TILE.r}
-          className="btp-tile"
-        />
+        {/*
+          Shift the group so it sits centred in the cover: its content spans
+          x 40 (voice bars) to 251 (end of "Fake") and y 18 to 171.
+        */}
+        <g transform="translate(15 2)">
+          <rect
+            x={TILE.x}
+            y={TILE.y}
+            width={TILE.w}
+            height={TILE.h}
+            rx={TILE.r}
+            className="btp-tile"
+          />
 
-        <Clip className="btp-clip-first" person={<LongHairPerson />} bars={BARS_FIRST} real />
-        <Clip className="btp-clip-second" person={<CurlyHairPerson />} bars={BARS_SECOND} real={false} />
+          <Clip className="btp-clip-first" person={<LongHairPerson />} bars={BARS_FIRST} real />
+          <Clip className="btp-clip-second" person={<CurlyHairPerson />} bars={BARS_SECOND} real={false} />
 
-        <path className="btp-arrow" d="M166 92 H198 M192 86 L198 92 L192 98" />
+          <path className="btp-arrow" d="M166 92 H198 M192 86 L198 92 L192 98" />
+        </g>
       </svg>
     </div>
   );

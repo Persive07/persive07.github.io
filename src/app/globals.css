@@ -302,7 +302,7 @@
   --c-fake: #d20f39;
   --c-shirt-2: #8839ef;
   background:
-    radial-gradient(circle at 30% 45%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
+    radial-gradient(circle at 40% 45%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
     linear-gradient(160deg, var(--card), var(--muted));
 }
 .dark .btp-cover {
