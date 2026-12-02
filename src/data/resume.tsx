@@ -46,9 +46,9 @@ export interface Project {
   title: string;
   dates: string;
   description: string;
-  /** Main link of the card (image and arrow). */
+  /** Main link (image and title). */
   href: string;
-  /** Image in /public shown at the top of the card. */
+  /** Image in /public shown beside the text. */
   image?: string;
   /** A custom illustration shown instead of the image. */
   cover?: ReactNode;

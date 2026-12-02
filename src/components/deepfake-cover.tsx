@@ -140,7 +140,7 @@ export function DeepfakeCover() {
     <div
       ref={ref}
       data-active={active ? "" : undefined}
-      className="btp-cover relative h-48 w-full overflow-hidden"
+      className="btp-cover relative h-full w-full overflow-hidden"
     >
       <svg
         viewBox="0 0 320 192"
