@@ -113,7 +113,7 @@ export default function RootLayout({
               />
             </div>
             <SectionNav />
-            <div className="relative z-10 max-w-2xl mx-auto px-6 pt-24 pb-10 sm:pt-32">
+            <div className="relative z-10 max-w-3xl mx-auto px-6 pt-24 pb-10 sm:pt-32">
               {children}
               <SiteFooter />
             </div>

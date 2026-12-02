@@ -8,8 +8,9 @@ import Markdown from "react-markdown";
 
 /*
  * Projects as alternating rows, magazine-style: the image sits on one side
- * and the text on the other, switching sides from one project to the next.
- * On phones the image always sits above the text.
+ * and the text on the other, switching sides from one project to the next,
+ * with a thin line between projects. On phones the image always sits above
+ * the text.
  */
 
 function Media({ project }: { project: Project }) {
@@ -19,7 +20,7 @@ function Media({ project }: { project: Project }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${project.title}`}
-      className="block aspect-[5/3] w-full flex-none overflow-hidden rounded-xl border border-border md:w-[46%]"
+      className="block aspect-[5/3] w-full flex-none overflow-hidden rounded-xl border border-border md:w-1/2"
     >
       {project.cover ? (
         project.cover
@@ -42,9 +43,9 @@ function Media({ project }: { project: Project }) {
 
 function Row({ project, index }: { project: Project; index: number }) {
   // "Aug 2026 – Present · Bachelor Thesis" becomes the label
-  // "01 · AUG 2026 – PRESENT · BACHELOR THESIS"; each part stays whole, so
-  // the label only wraps at a "·".
-  const label = [String(index + 1).padStart(2, "0"), ...project.dates.split(" · ")];
+  // "AUG 2026 – PRESENT · BACHELOR THESIS"; each part stays whole, so the
+  // label only wraps at a "·".
+  const label = project.dates.split(" · ");
 
   return (
     <article
@@ -102,9 +103,15 @@ function Row({ project, index }: { project: Project; index: number }) {
 
 export default function ProjectsSection() {
   return (
-    <div className="flex flex-col gap-14">
+    // A thin line between projects.
+    <div className="flex flex-col divide-y divide-border">
       {DATA.projects.map((project, index) => (
-        <BlurFade key={project.title} delay={0.05 + index * 0.08} inView>
+        <BlurFade
+          key={project.title}
+          delay={0.05 + index * 0.08}
+          inView
+          className="py-12 first:pt-0 last:pb-0"
+        >
           <Row project={project} index={index} />
         </BlurFade>
       ))}
