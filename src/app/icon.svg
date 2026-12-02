@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1e1e2e"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#94e2d5">CB</text>
+  <defs>
+    <linearGradient id="g" x1="14" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#94e2d5"/>
+      <stop offset="1" stop-color="#89b4fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#1e1e2e"/>
+  <circle cx="32" cy="32" r="24" fill="url(#g)"/>
+  <path d="M40.00 32.00 L25.47 57.17 M36.00 38.93 L6.94 38.93 M28.00 38.93 L13.47 13.76 M24.00 32.00 L38.53 6.83 M28.00 25.07 L57.06 25.07 M36.00 25.07 L50.53 50.24" stroke="#1e1e2e" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="40.00,32.00 36.00,38.93 28.00,38.93 24.00,32.00 28.00,25.07 36.00,25.07" fill="#1e1e2e"/>
 </svg>

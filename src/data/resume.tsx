@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import { DeepfakeCover } from "@/components/deepfake-cover";
 import { Icons } from "@/components/icons";
 import { FileTextIcon } from "lucide-react";
 
@@ -49,7 +50,9 @@ export interface Project {
   /** Main link of the card (image and arrow). */
   href: string;
   /** Image in /public shown at the top of the card. */
-  image: string;
+  image?: string;
+  /** A custom illustration shown instead of the image. */
+  cover?: ReactNode;
   /** Which part of the image stays visible when it is cropped. */
   imagePosition?: "top" | "center";
   links: { type: string; href: string; icon: ReactNode }[];
@@ -214,8 +217,7 @@ export const DATA: {
         "A lightweight detector for audio-visual talking-head deepfakes, built on frozen CLIP, DINOv3 and WavLM encoders. It combines appearance cues with a face–voice consistency score and reaches 94.52% accuracy on generators it never saw in training, ahead of the 11B-parameter Omni-Fake-R1 (86.52%) with 40× fewer parameters.",
       tags: ["Multimodal Learning", "Computer Vision", "CLIP", "DINOv3", "WavLM"],
       href: "/btp-poster.pdf",
-      image: "/btp-poster.jpg",
-      imagePosition: "top",
+      cover: <DeepfakeCover />,
       links: [
         {
           type: "Poster",

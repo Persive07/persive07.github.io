@@ -33,14 +33,18 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: `${DATA.name} | Data Science & AI, IIT Guwahati`,
+    default: DATA.name,
     template: `%s | ${DATA.name}`,
   },
+  applicationName: DATA.name,
+  appleWebApp: { title: DATA.name },
   description: `${DATA.name}: ${DATA.description} ${DATA.badge}.`,
   authors: [{ name: DATA.name, url: DATA.url }],
   alternates: {
     canonical: "/",
   },
+  // Link previews (WhatsApp, LinkedIn, Google) use the profile photo: Google
+  // advises against preview images that are mostly text.
   openGraph: {
     title: DATA.name,
     description: `${DATA.description} ${DATA.badge}.`,
@@ -50,10 +54,10 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${DATA.name}: ${DATA.description} ${DATA.badge}.`,
+        url: DATA.avatarUrl,
+        width: 900,
+        height: 900,
+        alt: DATA.name,
       },
     ],
   },
@@ -71,8 +75,8 @@ export const metadata: Metadata = {
   twitter: {
     title: DATA.name,
     description: `${DATA.description} ${DATA.badge}.`,
-    card: "summary_large_image",
-    images: ["/og.jpg"],
+    card: "summary",
+    images: [DATA.avatarUrl],
   },
   // Proves to Google Search Console that this site belongs to Cherish.
   verification: {

@@ -45,6 +45,7 @@ interface Props {
   link?: string;
   image?: string;
   imagePosition?: "top" | "center";
+  cover?: React.ReactNode;
   video?: string;
   links?: readonly {
     icon: React.ReactNode;
@@ -70,6 +71,7 @@ export function ProjectCard({
   link,
   image,
   imagePosition = "center",
+  cover,
   video,
   links,
   className,
@@ -98,7 +100,9 @@ export function ProjectCard({
           rel="noopener noreferrer"
           className="block"
         >
-          {video ? (
+          {cover ? (
+            cover
+          ) : video ? (
             <video
               src={video}
               autoPlay

@@ -16,10 +16,12 @@ const BLUR_FADE_DELAY = 0.04;
 const CHIP_CLASS =
   "border bg-background border-border ring-2 ring-border/20 rounded-xl min-h-8 py-1 w-fit px-4 flex flex-wrap items-center gap-x-2 text-foreground text-sm font-medium";
 
-// Tells search engines who this page is about (shown to Google, not to visitors).
-const PERSON_JSON_LD = {
-  "@context": "https://schema.org",
+// Tells search engines what this site is and who it is about (shown to
+// Google, not to visitors): the site's name, the main photo for result
+// thumbnails, and the person.
+const PERSON = {
   "@type": "Person",
+  "@id": `${DATA.url}/#person`,
   name: DATA.name,
   url: `${DATA.url}/`,
   image: `${DATA.url}${DATA.avatarUrl}`,
@@ -35,6 +37,28 @@ const PERSON_JSON_LD = {
       .map((social) => social.url)
       .filter((url) => url.startsWith("http")),
     ...DATA.hobbies.flatMap((hobby) => (hobby.href ? [hobby.href] : [])),
+  ],
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${DATA.url}/#website`,
+      name: DATA.name,
+      alternateName: ["persive07.github.io"],
+      url: `${DATA.url}/`,
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${DATA.url}/#page`,
+      url: `${DATA.url}/`,
+      name: DATA.name,
+      isPartOf: { "@id": `${DATA.url}/#website` },
+      primaryImageOfPage: `${DATA.url}${DATA.avatarUrl}`,
+      mainEntity: PERSON,
+    },
   ],
 };
 
@@ -58,7 +82,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c"),
         }}
       />
 

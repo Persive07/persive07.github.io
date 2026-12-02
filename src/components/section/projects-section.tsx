@@ -19,6 +19,7 @@ export default function ProjectsSection() {
             dates={project.dates}
             tags={project.tags}
             image={project.image}
+            cover={project.cover}
             imagePosition={project.imagePosition}
             links={project.links}
           />
