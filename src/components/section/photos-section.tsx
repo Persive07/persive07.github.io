@@ -1,9 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useCallback, useState } from "react";
 import BlurFade from "@/components/magicui/blur-fade";
+import { PhotoLightbox } from "@/components/photo-lightbox";
 import { DATA, type Photo } from "@/data/resume";
 import { cn } from "@/lib/utils";
-
-const BLUR_FADE_DELAY = 0.04;
 
 // Tile shapes on wider screens. Square + square lines up with
 // portrait (3:4) + landscape (3:2), so all three columns end level.
@@ -18,59 +20,59 @@ function PhotoTile({
   photo,
   className,
   delay,
+  onOpen,
 }: {
   photo: Photo;
   className: string;
   delay: number;
+  onOpen: () => void;
 }) {
   return (
-    <BlurFade delay={delay}>
-      <div className="overflow-hidden rounded-xl border bg-muted">
+    <BlurFade delay={delay} inView>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`View larger: ${photo.alt}`}
+        className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
         <img
           src={photo.src}
           alt={photo.alt}
           loading="lazy"
           className={cn(
-            "w-full object-cover transition-transform duration-500 hover:scale-[1.03]",
+            "w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]",
             className
           )}
         />
-      </div>
+      </button>
     </BlurFade>
   );
 }
 
 export default function PhotosSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const close = useCallback(() => setOpenIndex(null), []);
+
+  const photos = DATA.photos;
+  const indexOf = (photo: Photo) => photos.indexOf(photo);
   const columns = ([1, 2, 3] as const).map((col) =>
-    DATA.photos.filter((photo) => photo.column === col)
+    photos.filter((photo) => photo.column === col)
   );
-  const wide = DATA.photos.filter((photo) => photo.column === "wide");
+  const wide = photos.filter((photo) => photo.column === "wide");
 
   return (
-    <div className="flex min-h-0 flex-col gap-y-6">
-      <div className="flex flex-col gap-y-4 items-center justify-center">
-        <div className="flex items-center w-full">
-          <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
-          <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-            <span className="text-background text-sm font-medium">Photos</span>
-          </div>
-          <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
-        </div>
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
-          {DATA.photosHeading}
-        </h2>
-      </div>
-
+    <>
       {/* Phones: simple two-column grid, wide photo across the bottom. */}
       <div className="grid grid-cols-2 gap-2 sm:hidden">
-        {DATA.photos.map((photo, idx) => (
+        {photos.map((photo, idx) => (
           <div
             key={photo.src}
             className={photo.column === "wide" ? "col-span-2" : undefined}
           >
             <PhotoTile
               photo={photo}
-              delay={BLUR_FADE_DELAY * 18 + idx * 0.05}
+              delay={0.05 + idx * 0.05}
+              onOpen={() => setOpenIndex(idx)}
               className={
                 photo.column === "wide" ? "aspect-[2/1]" : "aspect-square"
               }
@@ -82,13 +84,14 @@ export default function PhotosSection() {
       {/* Wider screens: three columns, then the wide photo. */}
       <div className="hidden sm:flex flex-col gap-2">
         <div className="grid grid-cols-3 gap-2 items-start">
-          {columns.map((photos, colIdx) => (
+          {columns.map((colPhotos, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-2">
-              {photos.map((photo, idx) => (
+              {colPhotos.map((photo, idx) => (
                 <PhotoTile
                   key={photo.src}
                   photo={photo}
-                  delay={BLUR_FADE_DELAY * 18 + (colIdx * 2 + idx) * 0.05}
+                  delay={0.05 + (colIdx * 2 + idx) * 0.05}
+                  onOpen={() => setOpenIndex(indexOf(photo))}
                   className={SHAPE_CLASS[photo.shape]}
                 />
               ))}
@@ -99,11 +102,19 @@ export default function PhotosSection() {
           <PhotoTile
             key={photo.src}
             photo={photo}
-            delay={BLUR_FADE_DELAY * 18 + 0.35}
+            delay={0.35}
+            onOpen={() => setOpenIndex(indexOf(photo))}
             className={SHAPE_CLASS[photo.shape]}
           />
         ))}
       </div>
-    </div>
+
+      <PhotoLightbox
+        photos={photos}
+        index={openIndex}
+        onClose={close}
+        onIndexChange={setOpenIndex}
+      />
+    </>
   );
 }

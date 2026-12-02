@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { Icons } from "@/components/icons";
-import { FileTextIcon, HomeIcon } from "lucide-react";
+import { FileTextIcon } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // Everything on the website comes from this one file.
@@ -13,7 +13,6 @@ export interface SocialLink {
   name: string;
   url: string;
   icon: IconComponent;
-  navbar: boolean;
 }
 
 export interface Experience {
@@ -69,6 +68,15 @@ export interface Photo {
   shape: "square" | "portrait" | "landscape" | "wide";
 }
 
+export interface Section {
+  /** Anchor used in the URL and by the navigation bar (e.g. #about). */
+  id: string;
+  /** Short name: shown in the navigation bar and the small pill above the title. */
+  label: string;
+  /** Large heading of the section. */
+  title: string;
+}
+
 export interface Hobby {
   name: string;
   detail?: string;
@@ -83,10 +91,16 @@ export const DATA: {
   description: string;
   /** Small badge shown under the description. */
   badge: string;
+  /** Message shown when someone hovers over the badge. */
+  badgeNote: string;
+  /** Words that rotate in the line under the description. */
+  rotatingPrefix: string;
+  /** Resume PDF in /public, linked from the footer. */
+  resumeUrl: string;
   summary: string;
   avatarUrl: string;
   interests: string[];
-  navbar: { href: string; icon: IconComponent; label: string }[];
+  sections: Section[];
   contact: {
     email: string;
     social: Record<string, SocialLink>;
@@ -95,15 +109,17 @@ export const DATA: {
   education: Education[];
   projects: Project[];
   hobbies: Hobby[];
-  photosHeading: string;
   photos: Photo[];
 } = {
-  name: "Billa Cherish",
+  name: "Cherish Billa",
   firstName: "Cherish",
-  initials: "BC",
+  initials: "CB",
   url: "https://persive07.github.io",
   description: "Data Science & AI undergrad at IIT Guwahati.",
   badge: "Incoming AI @ HP",
+  badgeNote: "Offer received through IIT Guwahati placements, Dec 2026",
+  rotatingPrefix: "Interested in",
+  resumeUrl: "/resume.pdf",
   summary:
     "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I'm interested in machine learning and computer vision, and in the software engineering it takes to turn ideas into products people actually use.",
   avatarUrl: "/me.jpeg",
@@ -115,9 +131,14 @@ export const DATA: {
     "Edge Computing",
     "Computer Systems",
   ],
-  navbar: [
-    { href: "#", icon: HomeIcon, label: "Home" },
-    { href: "/resume.pdf", icon: FileTextIcon, label: "Resume" },
+  // Order here = order in the navigation bar. Each id must match a section on the page.
+  sections: [
+    { id: "about", label: "About", title: "About Me" },
+    { id: "work", label: "Experience", title: "Research & Industry" },
+    { id: "education", label: "Academics", title: "Where I Study" },
+    { id: "projects", label: "Projects", title: "Things I've Worked On" },
+    { id: "hobbies", label: "Hobbies", title: "Beyond the Classroom" },
+    { id: "photos", label: "Photos", title: "My Recent Travels" },
   ],
   contact: {
     email: "cherishbilla28@gmail.com",
@@ -126,19 +147,16 @@ export const DATA: {
         name: "GitHub",
         url: "https://github.com/Persive07",
         icon: Icons.github,
-        navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/cherishb/",
         icon: Icons.linkedin,
-        navbar: true,
       },
       Email: {
         name: "Email",
         url: "mailto:cherishbilla28@gmail.com",
         icon: Icons.email,
-        navbar: true,
       },
     },
   },
@@ -242,7 +260,6 @@ export const DATA: {
     { name: "Trying out different cuisines" },
   ],
 
-  photosHeading: "My Recent Travels",
   // Columns line up best when columns 1 and 3 each have two "square" photos
   // and column 2 has one "portrait" photo above one "landscape" photo.
   photos: [

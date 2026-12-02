@@ -1,4 +1,5 @@
-import Navbar from "@/components/navbar";
+import { SectionNav } from "@/components/section-nav";
+import { SiteFooter } from "@/components/site-footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -23,18 +24,29 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: `${DATA.name} | Data Science & AI, IIT Guwahati`,
     template: `%s | ${DATA.name}`,
   },
-  description: DATA.description,
+  description: `${DATA.name}: ${DATA.description} ${DATA.badge}.`,
+  authors: [{ name: DATA.name, url: DATA.url }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: DATA.name,
+    description: `${DATA.description} ${DATA.badge}.`,
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: DATA.name,
     locale: "en_US",
-    type: "website",
-    images: [{ url: DATA.avatarUrl, width: 900, height: 900, alt: DATA.name }],
+    type: "profile",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${DATA.name}: ${DATA.description} ${DATA.badge}.`,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -48,13 +60,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
-    card: "summary",
-    images: [DATA.avatarUrl],
-  },
-  verification: {
-    google: "",
-    yandex: "",
+    title: DATA.name,
+    description: `${DATA.description} ${DATA.badge}.`,
+    card: "summary_large_image",
+    images: ["/og.jpg"],
   },
 };
 
@@ -85,10 +94,11 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <SectionNav />
+            <div className="relative z-10 max-w-2xl mx-auto px-6 pt-24 pb-10 sm:pt-32">
               {children}
+              <SiteFooter />
             </div>
-            <Navbar />
           </TooltipProvider>
         </ThemeProvider>
       </body>
