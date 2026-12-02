@@ -319,6 +319,13 @@
   letter-spacing: 0.12em;
   fill: var(--muted-foreground);
 }
+.btp-cover .btp-arrow {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .btp-cover .btp-caption {
   font-size: 6px;
   letter-spacing: 0.16em;
@@ -331,6 +338,13 @@
 }
 .btp-cover .btp-face circle {
   fill: var(--primary);
+}
+.btp-cover .btp-mesh polyline {
+  fill: none;
+  stroke: var(--primary);
+  stroke-opacity: 0.35;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
 }
 .btp-cover .btp-bracket {
   fill: none;

@@ -43,7 +43,7 @@ const ENCODERS = [
   { name: "WavLM", y: 118 },
 ];
 
-function Dots({ points, r = 1.3 }: { points: [number, number][]; r?: number }) {
+function Dots({ points, r = 1.15 }: { points: [number, number][]; r?: number }) {
   return (
     <>
       {points.map(([x, y]) => (
@@ -51,6 +51,10 @@ function Dots({ points, r = 1.3 }: { points: [number, number][]; r?: number }) {
       ))}
     </>
   );
+}
+
+function Line({ points }: { points: [number, number][] }) {
+  return <polyline points={points.map(([x, y]) => `${x},${y}`).join(" ")} />;
 }
 
 /** Six-spoke snowflake: the encoders are frozen (not trained). */
@@ -120,19 +124,32 @@ export function DeepfakeCover() {
         {/* Video frame with a detected face */}
         <rect x={16} y={36} width={92} height={72} rx={8} className="btp-box" />
         <g clipPath="url(#btp-frame-clip)">
-          <g className="btp-face">
+          <g className="btp-face" transform="translate(62 73) scale(1.22) translate(-62 -73)">
+            <g className="btp-mesh">
+              <Line points={JAW} />
+              <Line points={BROWS.slice(0, 3)} />
+              <Line points={BROWS.slice(3)} />
+              <Line points={EYES.slice(0, 2)} />
+              <Line points={EYES.slice(2)} />
+              <Line points={[NOSE[0], NOSE[1], NOSE[3]]} />
+              <Line points={[NOSE[2], NOSE[3], NOSE[4]]} />
+              <Line points={UPPER_LIP} />
+            </g>
             <Dots points={JAW} />
             <Dots points={BROWS} />
-            <Dots points={EYES} r={1.5} />
+            <Dots points={EYES} r={1.4} />
             <Dots points={NOSE} />
             <Dots points={UPPER_LIP} />
             <g className="btp-mouth">
+              <g className="btp-mesh">
+                <Line points={LOWER_LIP} />
+              </g>
               <Dots points={LOWER_LIP} />
             </g>
           </g>
           <path
             className="btp-bracket"
-            d="M38 54 V46 H46 M78 46 H86 V54 M86 88 V96 H78 M46 96 H38 V88"
+            d="M33 52 V44 H41 M83 44 H91 V52 M91 92 V100 H83 M41 100 H33 V92"
           />
           <g className="btp-scan">
             <rect x={16} y={22} width={92} height={14} fill="url(#btp-scan)" />
@@ -184,8 +201,13 @@ export function DeepfakeCover() {
         <Verdict label="REAL" y={68} lit="real" />
         <Verdict label="FAKE" y={98} lit="fake" />
 
+        {/* DM Mono has no arrow character, so the arrow is drawn */}
         <text x={16} y={174} className="btp-label">
-          FACE + VOICE → REAL OR FAKE
+          FACE + VOICE
+        </text>
+        <path d="M84 171.4 H94 M91 168.6 L94 171.4 L91 174.2" className="btp-arrow" />
+        <text x={99} y={174} className="btp-label">
+          REAL OR FAKE
         </text>
       </svg>
     </div>
