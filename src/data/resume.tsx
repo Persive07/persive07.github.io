@@ -33,7 +33,6 @@ export interface Experience {
 export interface Education {
   id: string;
   school: string;
-  href?: string;
   logoUrl?: string;
   logoFill?: boolean;
   logoText?: string;
@@ -197,7 +196,6 @@ export const DATA: {
     {
       id: "iitg",
       school: "Indian Institute of Technology Guwahati",
-      href: "https://www.iitg.ac.in",
       logoUrl: "/iitg.png",
       logoFill: true,
       lines: [

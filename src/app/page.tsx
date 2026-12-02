@@ -9,7 +9,6 @@ import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
-import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -146,14 +145,8 @@ export default function Page() {
                     fill={education.logoFill}
                   />
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <div className="font-semibold leading-none flex items-center gap-2">
+                    <div className="font-semibold leading-none">
                       {education.school}
-                      {education.href && (
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-                          aria-hidden
-                        />
-                      )}
                     </div>
                     {education.lines.map((line) => (
                       <div
@@ -177,20 +170,9 @@ export default function Page() {
                 inView
                 delay={0.1 + index * 0.05}
               >
-                {education.href ? (
-                  <a
-                    href={education.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-x-3 justify-between group"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-x-3 justify-between group">
-                    {content}
-                  </div>
-                )}
+                <div className="flex items-center gap-x-3 justify-between">
+                  {content}
+                </div>
               </BlurFade>
             );
           })}

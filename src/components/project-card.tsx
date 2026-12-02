@@ -54,6 +54,13 @@ interface Props {
   className?: string;
 }
 
+function trackPointer(e: React.PointerEvent<HTMLDivElement>) {
+  if (e.pointerType !== "mouse") return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
+}
+
 export function ProjectCard({
   title,
   href,
@@ -69,11 +76,21 @@ export function ProjectCard({
 }: Props) {
   return (
     <div
+      onPointerMove={trackPointer}
       className={cn(
-        "flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 cursor-pointer hover:ring-muted transition-all duration-200",
+        "group relative isolate flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 cursor-pointer hover:ring-muted transition-all duration-200",
         className
       )}
     >
+      {/* Soft glow that follows the mouse; sits behind the text, so images stay untouched. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%)",
+        }}
+      />
       <div className="relative shrink-0">
         <a
           href={href || "#"}

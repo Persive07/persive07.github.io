@@ -1,4 +1,5 @@
 import { ArrowUpRight, FileTextIcon } from "lucide-react";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { DATA } from "@/data/resume";
 
 // The site is built into static files, so this runs once at each publish:
@@ -36,24 +37,33 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 flex flex-col items-center gap-8 border-t pt-10">
       <nav aria-label="Links" className="flex flex-wrap justify-center gap-2">
-        {links.map(({ name, url, icon: Icon, newTab }) => (
-          <a
-            key={name}
-            href={url}
-            target={newTab ? "_blank" : undefined}
-            rel={newTab ? "noopener noreferrer" : undefined}
-            className={LINK_CLASS}
-          >
-            <Icon className="size-4" />
-            {name}
-            {newTab && (
-              <ArrowUpRight
-                className="size-3.5 -ml-0.5 opacity-50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                aria-hidden
-              />
-            )}
-          </a>
-        ))}
+        {links.map(({ name, url, icon: Icon, newTab }) =>
+          url.startsWith("mailto:") ? (
+            <CopyEmailButton
+              key={name}
+              email={DATA.contact.email}
+              icon={Icon}
+              className={LINK_CLASS}
+            />
+          ) : (
+            <a
+              key={name}
+              href={url}
+              target={newTab ? "_blank" : undefined}
+              rel={newTab ? "noopener noreferrer" : undefined}
+              className={LINK_CLASS}
+            >
+              <Icon className="size-4" />
+              {name}
+              {newTab && (
+                <ArrowUpRight
+                  className="size-3.5 -ml-0.5 opacity-50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                  aria-hidden
+                />
+              )}
+            </a>
+          )
+        )}
       </nav>
 
       <div className="flex flex-col items-center gap-1 text-xs text-muted-foreground sm:flex-row sm:gap-3">
