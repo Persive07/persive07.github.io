@@ -9,11 +9,12 @@ import { useEffect, useRef, useState } from "react";
  */
 export function CopyEmailButton({
   email,
-  icon: Icon,
+  icon,
   className,
 }: {
   email: string;
-  icon: React.ComponentType<{ className?: string }>;
+  /** Rendered icon element (a component can't be passed from a server component). */
+  icon: React.ReactNode;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -48,7 +49,7 @@ export function CopyEmailButton({
       {copied ? (
         <Check className="size-4 text-primary" aria-hidden />
       ) : (
-        <Icon className="size-4" />
+        icon
       )}
       {/* Both labels share one grid cell so the pill keeps its width. */}
       <span className="grid">

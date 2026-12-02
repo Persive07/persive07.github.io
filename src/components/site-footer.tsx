@@ -42,7 +42,7 @@ export function SiteFooter() {
             <CopyEmailButton
               key={name}
               email={DATA.contact.email}
-              icon={Icon}
+              icon={<Icon className="size-4" />}
               className={LINK_CLASS}
             />
           ) : (
