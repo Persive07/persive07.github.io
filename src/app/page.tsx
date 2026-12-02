@@ -108,8 +108,7 @@ export default function Page() {
                 />
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 3} className="mt-3">
-                <p className="flex items-center gap-3 text-base font-medium md:text-lg">
-                  <span aria-hidden className="h-px w-6 bg-primary" />
+                <p className="text-base font-medium md:text-lg">
                   <span className="shimmer-text">{DATA.badge}</span>
                 </p>
               </BlurFade>
@@ -221,9 +220,7 @@ export default function Page() {
 
       <Section id="hobbies">
         <BlurFade inView delay={0.1} className="inline-list">
-          {/* On phones, long hobbies wrap: tighter lines inside a hobby and
-              more space between hobbies keep each one reading as one item. */}
-          <ul className="gap-y-3 font-serif text-xl font-medium leading-tight tracking-tight text-foreground sm:gap-y-1 sm:text-[22px] sm:leading-snug">
+          <ul className="gap-y-1 font-serif text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl">
             {DATA.hobbies.map((hobby) => (
               <li key={hobby.name}>
                 {hobby.href ? (

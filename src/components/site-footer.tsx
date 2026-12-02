@@ -21,7 +21,7 @@ const BUILT_ISO = new Intl.DateTimeFormat("en-CA", {
 }).format(BUILT_AT);
 
 const LINK_CLASS =
-  "inline-flex items-center rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center rounded-sm text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function SiteFooter() {
   const links = [
@@ -32,16 +32,23 @@ export function SiteFooter() {
     })),
   ];
 
+  // One line on laptops: copyright and date on the left, links on the
+  // right. On narrower screens the two stack, links first.
   return (
-    <footer className="mt-24 flex flex-col items-center gap-8 border-t pt-10">
+    <footer className="mt-24 flex flex-col-reverse items-center gap-3 border-t pt-8 md:flex-row md:justify-between md:gap-4">
+      <p className="text-center text-xs text-muted-foreground md:whitespace-nowrap md:text-left">
+        &copy; {BUILT_YEAR} {DATA.name} · Last updated on{" "}
+        <time dateTime={BUILT_ISO}>{BUILT_DATE}</time>
+      </p>
+
       <nav
         aria-label="Links"
-        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+        className="flex items-center gap-x-3 whitespace-nowrap"
       >
         {links.map(({ name, url }, id) => (
           <Fragment key={name}>
             {id > 0 && (
-              <span aria-hidden className="h-4 w-px bg-muted-foreground/40" />
+              <span aria-hidden className="h-3.5 w-px bg-muted-foreground/40" />
             )}
             {url.startsWith("mailto:") ? (
               <CopyEmailButton email={DATA.contact.email} className={LINK_CLASS} />
@@ -58,18 +65,6 @@ export function SiteFooter() {
           </Fragment>
         ))}
       </nav>
-
-      <div className="flex flex-col items-center gap-1 text-xs text-muted-foreground sm:flex-row sm:gap-3">
-        <span>
-          &copy; {BUILT_YEAR} {DATA.name}
-        </span>
-        <span aria-hidden className="hidden sm:inline">
-          ·
-        </span>
-        <span>
-          Last updated on <time dateTime={BUILT_ISO}>{BUILT_DATE}</time>
-        </span>
-      </div>
     </footer>
   );
 }

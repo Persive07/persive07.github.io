@@ -132,7 +132,7 @@ export const DATA: {
   // Order here = order in the navigation bar. Each id must match a section on the page.
   sections: [
     { id: "about", label: "About", title: "About Me" },
-    { id: "work", label: "Experience", title: "Research & Industry" },
+    { id: "work", label: "Experience", title: "Industry & Research" },
     { id: "education", label: "Academics", title: "Where I Study" },
     { id: "projects", label: "Projects", title: "Things I've Worked On" },
     { id: "hobbies", label: "Hobbies", title: "Beyond the Classroom" },
@@ -243,11 +243,13 @@ export const DATA: {
   ],
 
   hobbies: [
-    { name: "Travelling and exploring new places" },
-    { name: "Nature photography" },
-    { name: "Watching cricket, football and Formula 1" },
-    { name: "Playing different sports" },
-    { name: "Trying out different cuisines" },
+    { name: "Travelling" },
+    { name: "Photography" },
+    { name: "Cricket" },
+    { name: "Football" },
+    { name: "F1" },
+    { name: "Playing Sports" },
+    { name: "Foodie" },
   ],
 
   // Columns line up best when columns 1 and 3 each have two "square" photos
