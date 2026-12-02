@@ -314,10 +314,10 @@
 .btp-cover .btp-tile {
   fill: color-mix(in oklab, var(--primary) 14%, var(--background));
 }
-.btp-cover .btp-shirt-first {
+.btp-cover .btp-shirt-teal {
   fill: var(--primary);
 }
-.btp-cover .btp-shirt-second {
+.btp-cover .btp-shirt-mauve {
   fill: var(--c-shirt-2);
 }
 .btp-cover .btp-glasses {
@@ -352,37 +352,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.btp-cover .btp-result circle {
-  stroke-width: 1.6;
-}
-.btp-cover .btp-result path {
-  fill: none;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.btp-cover .btp-result text {
-  font-size: 16px;
+.btp-cover .btp-result {
+  font-size: 18px;
   font-weight: 600;
 }
-.btp-cover .btp-real circle {
-  fill: color-mix(in oklab, var(--c-real) 18%, transparent);
-  stroke: var(--c-real);
-}
-.btp-cover .btp-real path {
-  stroke: var(--c-real);
-}
-.btp-cover .btp-real text {
+.btp-cover .btp-real {
   fill: var(--c-real);
 }
-.btp-cover .btp-fake circle {
-  fill: color-mix(in oklab, var(--c-fake) 18%, transparent);
-  stroke: var(--c-fake);
-}
-.btp-cover .btp-fake path {
-  stroke: var(--c-fake);
-}
-.btp-cover .btp-fake text {
+.btp-cover .btp-fake {
   fill: var(--c-fake);
 }
 

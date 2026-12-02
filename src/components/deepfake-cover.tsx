@@ -41,25 +41,17 @@ function Wave({ bars }: { bars: number[] }) {
 
 function Result({ real }: { real: boolean }) {
   return (
-    <g className={real ? "btp-result btp-real" : "btp-result btp-fake"}>
-      <circle cx={222} cy={92} r={12} />
-      {real ? (
-        <path d="M216.5 92.5 L220.5 96.5 L227.5 88.5" />
-      ) : (
-        <path d="M217.5 87.5 L226.5 96.5 M226.5 87.5 L217.5 96.5" />
-      )}
-      <text x={242} y={97.5}>
-        {real ? "Real" : "Fake"}
-      </text>
-    </g>
+    <text x={210} y={97.5} className={real ? "btp-result btp-real" : "btp-result btp-fake"}>
+      {real ? "Real" : "Fake"}
+    </text>
   );
 }
 
-/** First person: short curly hair and round glasses. */
-function FirstPerson() {
+/** Short curly hair and round glasses. */
+function CurlyHairPerson() {
   return (
     <>
-      <path d={SHOULDERS} className="btp-shirt-first" />
+      <path d={SHOULDERS} className="btp-shirt-teal" />
       <rect {...NECK} rx={6} fill="#b97a45" />
       <ellipse {...HEAD} fill="#c68642" />
       <g fill="#2a2433">
@@ -82,15 +74,15 @@ function FirstPerson() {
   );
 }
 
-/** Second person: shoulder-length hair with a side fringe. */
-function SecondPerson() {
+/** Shoulder-length hair with a side fringe. */
+function LongHairPerson() {
   return (
     <>
       <path
         d="M70 72 C 66 44, 82 36, 98 36 C 116 36, 130 46, 126 74 C 128 92, 126 104, 120 112 L 76 112 C 70 102, 68 90, 70 72 Z"
         fill="#7b4a2e"
       />
-      <path d={SHOULDERS} className="btp-shirt-second" />
+      <path d={SHOULDERS} className="btp-shirt-mauve" />
       <rect {...NECK} rx={6} fill="#e3b07a" />
       <ellipse {...HEAD} fill="#f1c27d" />
       <path
@@ -168,8 +160,8 @@ export function DeepfakeCover() {
           className="btp-tile"
         />
 
-        <Clip className="btp-clip-first" person={<FirstPerson />} bars={BARS_FIRST} real />
-        <Clip className="btp-clip-second" person={<SecondPerson />} bars={BARS_SECOND} real={false} />
+        <Clip className="btp-clip-first" person={<LongHairPerson />} bars={BARS_FIRST} real />
+        <Clip className="btp-clip-second" person={<CurlyHairPerson />} bars={BARS_SECOND} real={false} />
 
         <path className="btp-arrow" d="M166 92 H198 M192 86 L198 92 L192 98" />
       </svg>
