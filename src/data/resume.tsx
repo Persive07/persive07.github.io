@@ -225,7 +225,7 @@ export const DATA: {
       ],
     },
     {
-      title: "J.P. Morgan Code for Good 2025: 1st Place",
+      title: "J.P. Morgan Code for Good: 1st Place",
       dates: "2025 · Hackathon",
       description:
         "Won first place at JPMorganChase's 24-hour Code for Good hackathon. Working with VisionSpring Foundation, a non-profit that brings affordable eyeglasses to underserved communities, our team built an MVP with centralized beneficiary data, inventory tracking with low-stock alerts, an impact dashboard, unified reporting and a chatbot for quick insights.",

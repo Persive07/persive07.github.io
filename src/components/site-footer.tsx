@@ -5,10 +5,6 @@ import { DATA } from "@/data/resume";
 // The site is built into static files, so this runs once at each publish:
 // "Last updated" is the day the site was last built (India time).
 const BUILT_AT = new Date();
-const BUILT_YEAR = new Intl.DateTimeFormat("en-GB", {
-  year: "numeric",
-  timeZone: "Asia/Kolkata",
-}).format(BUILT_AT);
 // "3 Dec 2026": short month names written out, so every month has three
 // letters (the built-in British format writes September as "Sept").
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -45,7 +41,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 flex flex-col-reverse items-center gap-3 border-t pt-8 md:flex-row md:justify-between md:gap-4">
       <p className="text-center text-xs text-muted-foreground md:whitespace-nowrap md:text-left">
-        &copy; {BUILT_YEAR} {DATA.name} · Last updated on{" "}
+        &copy; {DATA.name} · Last updated on{" "}
         <time dateTime={BUILT_ISO}>{BUILT_DATE}</time>
       </p>
 
