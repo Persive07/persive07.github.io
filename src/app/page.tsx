@@ -9,6 +9,7 @@ import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
+import { NEW_TAB_LINKS } from "@/lib/markdown";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -131,7 +132,7 @@ export default function Page() {
       <Section id="about">
         <BlurFade inView delay={0.1}>
           <div className="text-pretty text-[17px] leading-relaxed text-muted-foreground">
-            <Markdown>{DATA.summary}</Markdown>
+            <Markdown components={NEW_TAB_LINKS}>{DATA.summary}</Markdown>
           </div>
         </BlurFade>
         <div className="flex flex-col gap-y-3">
@@ -140,13 +141,24 @@ export default function Page() {
               Areas I&apos;m interested in
             </p>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
+          <ol className="grid grid-cols-1 gap-x-8 border-t border-border sm:grid-cols-2">
             {DATA.interests.map((interest, id) => (
-              <BlurFade key={interest} inView delay={0.2 + id * 0.04}>
-                <div className={CHIP_CLASS}>{interest}</div>
-              </BlurFade>
+              <li key={interest} className="border-b border-border">
+                <BlurFade
+                  inView
+                  delay={0.2 + id * 0.04}
+                  className="flex items-baseline gap-4 py-3"
+                >
+                  <span className="font-mono text-xs tabular-nums text-primary">
+                    {String(id + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-[15px] font-medium text-foreground">
+                    {interest}
+                  </span>
+                </BlurFade>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </Section>
 

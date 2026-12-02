@@ -46,7 +46,6 @@ export interface Project {
   title: string;
   dates: string;
   description: string;
-  tags: string[];
   /** Main link of the card (image and arrow). */
   href: string;
   /** Image in /public shown at the top of the card. */
@@ -215,7 +214,6 @@ export const DATA: {
       dates: "Aug 2026 – Present · Bachelor Thesis",
       description:
         "A lightweight detector for audio-visual talking-head deepfakes, built on frozen CLIP, DINOv3 and WavLM encoders. It combines appearance cues with a face–voice consistency score and reaches 94.52% accuracy on generators it never saw in training, ahead of the 11B-parameter Omni-Fake-R1 (86.52%) with 40× fewer parameters.",
-      tags: ["Multimodal Learning", "Computer Vision", "CLIP", "DINOv3", "WavLM"],
       href: "/btp-poster.pdf",
       cover: <DeepfakeCover />,
       links: [
@@ -231,7 +229,6 @@ export const DATA: {
       dates: "2025 · Hackathon",
       description:
         "Won first place at JPMorganChase's 24-hour Code for Good hackathon. Working with VisionSpring Foundation, a non-profit that brings affordable eyeglasses to underserved communities, our team built an MVP with centralized beneficiary data, inventory tracking with low-stock alerts, an impact dashboard, unified reporting and a chatbot for quick insights.",
-      tags: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
       href: "https://www.linkedin.com/feed/update/urn:li:activity:7350966553716101120/",
       image: "/code-for-good.jpg",
       imagePosition: "center",
