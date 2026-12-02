@@ -233,7 +233,6 @@ export const DATA: {
   hobbies: [
     {
       name: "Competitive Programming",
-      detail: "Codeforces Specialist",
       href: "https://codeforces.com/profile/persive_007",
     },
     { name: "Travelling and exploring new places" },
