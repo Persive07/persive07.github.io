@@ -3,9 +3,28 @@
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+/** Older copy method, for browsers that block the Clipboard API. */
+function legacyCopy(text: string): boolean {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  return ok;
+}
+
 /**
  * Footer "Email" pill: copies the address instead of opening a mail app.
- * If the browser refuses clipboard access, it falls back to the mailto link.
+ * If copying fails entirely, it falls back to the mailto link.
  */
 export function CopyEmailButton({
   email,
@@ -28,9 +47,14 @@ export function CopyEmailButton({
   );
 
   async function copy() {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(email);
+      ok = true;
     } catch {
+      ok = legacyCopy(email);
+    }
+    if (!ok) {
       window.location.href = `mailto:${email}`;
       return;
     }
