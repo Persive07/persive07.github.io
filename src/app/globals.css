@@ -300,7 +300,6 @@
   --c-audio: #1e66f5;
   --c-real: #40a02b;
   --c-fake: #d20f39;
-  --c-line: color-mix(in oklab, var(--foreground) 22%, transparent);
   background:
     radial-gradient(circle at 32% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
     radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.8px, transparent 0.9px) 0 0 / 12px 12px,
@@ -349,21 +348,6 @@
   font-weight: 500;
   letter-spacing: 0.14em;
 }
-.btp-cover .btp-pending rect {
-  fill: color-mix(in oklab, var(--background) 60%, transparent);
-  stroke: var(--c-line);
-  stroke-width: 1.2;
-}
-.btp-cover .btp-pending circle {
-  fill: var(--muted-foreground);
-  animation: btp-dot 1s ease-in-out infinite;
-}
-.btp-cover .btp-pending circle:nth-child(3) {
-  animation-delay: 0.15s;
-}
-.btp-cover .btp-pending circle:nth-child(4) {
-  animation-delay: 0.3s;
-}
 .btp-cover .btp-real rect {
   fill: color-mix(in oklab, var(--c-real) 16%, var(--background));
   stroke: var(--c-real);
@@ -383,12 +367,11 @@
 
 /*
  * One 8 s loop, 4 s per clip: the clip appears, the scan line passes over
- * the face while the prediction shows "thinking", then the prediction
- * appears (REAL for the first clip, FAKE for the second). With reduced
- * motion, the first clip and its REAL prediction are shown still.
+ * the face, then the prediction appears (REAL for the first clip, FAKE
+ * for the second). With reduced motion, the first clip and its REAL
+ * prediction are shown still.
  */
 .btp-cover .btp-clip-fake,
-.btp-cover .btp-pending,
 .btp-cover .btp-fake {
   opacity: 0;
 }
@@ -400,9 +383,6 @@
 }
 .btp-cover .btp-scan {
   animation: btp-scan 4s linear infinite;
-}
-.btp-cover .btp-pending {
-  animation: btp-pending 4s linear infinite;
 }
 .btp-cover .btp-real {
   animation: btp-real 8s linear infinite;
@@ -434,11 +414,6 @@
   55% { transform: translateY(124px); opacity: 1; }
   57%, 100% { transform: translateY(124px); opacity: 0; }
 }
-@keyframes btp-pending {
-  0%, 52% { opacity: 1; }
-  56%, 94% { opacity: 0; }
-  100% { opacity: 1; }
-}
 @keyframes btp-real {
   0%, 26% { opacity: 0; }
   28%, 47% { opacity: 1; }
@@ -448,10 +423,6 @@
   0%, 76% { opacity: 0; }
   78%, 97% { opacity: 1; }
   100% { opacity: 0; }
-}
-@keyframes btp-dot {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
 }
 @keyframes btp-bar {
   from { transform: scaleY(0.35); }

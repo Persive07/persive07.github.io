@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 /*
  * Cover for the Bachelor thesis card. Two clips take turns: each shows a
  * tracked face (landmark dots inside detection brackets) and its voice track.
- * A scan line passes over the face while the prediction shows "thinking",
- * then the prediction appears: REAL for one clip, FAKE for the other.
+ * A scan line passes over the face, then the prediction appears: REAL for
+ * one clip, FAKE for the other.
  * Colours come from the site's theme; the animation pauses off screen and
  * shows a still frame when motion is reduced.
  */
@@ -38,17 +38,15 @@ const REAL_CLIP: Clip = {
   bars: [5, 9, 15, 8, 19, 12, 6, 17, 10, 21, 7, 13, 9, 5, 3],
 };
 
-// A different person: rounder face, head turned slightly to the side.
+// A second person. Same face outline and size as the first, so both crops
+// match; only the features differ (head turned slightly to the side).
 const FAKE_CLIP: Clip = {
-  jaw: [
-    [42.5, 62], [44.1, 74.8], [48.7, 82.3], [55.5, 87.2], [63.5, 89],
-    [71.5, 87.2], [78.3, 82.3], [82.9, 74.8], [84.5, 62],
-  ],
-  brows: [[51, 56.5], [55, 55], [59.5, 56], [68.5, 55.5], [73, 54.5], [77.5, 56]],
-  eyes: [[53.5, 62], [58, 62], [70, 61.5], [74.5, 61.5]],
-  nose: [[64.5, 63], [65, 68], [61.5, 73.5], [65, 74.5], [68.5, 73.5]],
-  upperLip: [[58.5, 80], [62, 79.5], [65, 80], [68, 79.5], [71.5, 80]],
-  lowerLip: [[62, 82.5], [65, 83.5], [68, 82.5]],
+  jaw: REAL_CLIP.jaw,
+  brows: [[50.5, 56.5], [54.5, 55.5], [59, 56], [67.5, 56], [72, 55.5], [76, 56.5]],
+  eyes: [[53, 62.5], [57.5, 62.5], [68.5, 62.5], [73, 62.5]],
+  nose: [[63.5, 63.5], [64, 68.5], [60.5, 74], [64, 75], [67.5, 74]],
+  upperLip: [[57, 81], [60.5, 80], [63.5, 80.5], [66.5, 80], [70, 81]],
+  lowerLip: [[60.5, 83.5], [63.5, 84.5], [66.5, 83.5]],
   bars: [4, 7, 12, 18, 10, 6, 14, 20, 16, 8, 11, 5, 9, 6, 3],
 };
 
@@ -187,12 +185,6 @@ export function DeepfakeCover() {
         {/* One arrow from the face and voice to the prediction */}
         <path className="btp-arrow" d="M176 101 H210 M204 95 L210 101 L204 107" />
 
-        <g className="btp-verdict btp-pending">
-          <rect x={222} y={88} width={64} height={26} rx={13} />
-          <circle cx={245} cy={101} r={1.8} />
-          <circle cx={254} cy={101} r={1.8} />
-          <circle cx={263} cy={101} r={1.8} />
-        </g>
         <Verdict label="REAL" className="btp-real" />
         <Verdict label="FAKE" className="btp-fake" />
       </svg>
