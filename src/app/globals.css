@@ -300,8 +300,9 @@
   --c-audio: #1e66f5;
   --c-real: #40a02b;
   --c-fake: #d20f39;
+  --c-line: color-mix(in oklab, var(--foreground) 22%, transparent);
   background:
-    radial-gradient(circle at 35% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(circle at 32% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
     radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.8px, transparent 0.9px) 0 0 / 12px 12px,
     linear-gradient(160deg, var(--card), var(--muted));
 }
@@ -309,42 +310,6 @@
   --c-audio: #89b4fa;
   --c-real: #a6e3a1;
   --c-fake: #f38ba8;
-}
-.btp-cover .btp-arrow {
-  fill: none;
-  stroke: var(--muted-foreground);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.btp-cover .btp-verdict text {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-.btp-cover .btp-real rect {
-  fill: color-mix(in oklab, var(--c-real) 16%, var(--background));
-  stroke: var(--c-real);
-  stroke-width: 1.2;
-}
-.btp-cover .btp-real text {
-  fill: var(--c-real);
-}
-.btp-cover .btp-fake rect {
-  fill: color-mix(in oklab, var(--c-fake) 16%, var(--background));
-  stroke: var(--c-fake);
-  stroke-width: 1.2;
-}
-.btp-cover .btp-fake text {
-  fill: var(--c-fake);
-}
-/* One prediction per scan: it changes as the scan line finishes a pass. */
-.btp-cover .btp-real {
-  opacity: 0;
-  animation: btp-real 6s linear infinite;
-}
-.btp-cover .btp-fake {
-  animation: btp-fake 6s linear infinite;
 }
 .btp-cover .btp-face circle {
   fill: var(--primary);
@@ -372,8 +337,78 @@
 .btp-cover .btp-mouth {
   animation: btp-talk 0.45s ease-in-out infinite alternate;
 }
+.btp-cover .btp-arrow {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btp-cover .btp-verdict text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.btp-cover .btp-pending rect {
+  fill: color-mix(in oklab, var(--background) 60%, transparent);
+  stroke: var(--c-line);
+  stroke-width: 1.2;
+}
+.btp-cover .btp-pending circle {
+  fill: var(--muted-foreground);
+  animation: btp-dot 1s ease-in-out infinite;
+}
+.btp-cover .btp-pending circle:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.btp-cover .btp-pending circle:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.btp-cover .btp-real rect {
+  fill: color-mix(in oklab, var(--c-real) 16%, var(--background));
+  stroke: var(--c-real);
+  stroke-width: 1.2;
+}
+.btp-cover .btp-real text {
+  fill: var(--c-real);
+}
+.btp-cover .btp-fake rect {
+  fill: color-mix(in oklab, var(--c-fake) 16%, var(--background));
+  stroke: var(--c-fake);
+  stroke-width: 1.2;
+}
+.btp-cover .btp-fake text {
+  fill: var(--c-fake);
+}
+
+/*
+ * One 8 s loop, 4 s per clip: the clip appears, the scan line passes over
+ * the face while the prediction shows "thinking", then the prediction
+ * appears (REAL for the first clip, FAKE for the second). With reduced
+ * motion, the first clip and its REAL prediction are shown still.
+ */
+.btp-cover .btp-clip-fake,
+.btp-cover .btp-pending,
+.btp-cover .btp-fake {
+  opacity: 0;
+}
+.btp-cover .btp-clip-real {
+  animation: btp-clip-first 8s linear infinite;
+}
+.btp-cover .btp-clip-fake {
+  animation: btp-clip-second 8s linear infinite;
+}
 .btp-cover .btp-scan {
-  animation: btp-scan 3s linear infinite;
+  animation: btp-scan 4s linear infinite;
+}
+.btp-cover .btp-pending {
+  animation: btp-pending 4s linear infinite;
+}
+.btp-cover .btp-real {
+  animation: btp-real 8s linear infinite;
+}
+.btp-cover .btp-fake {
+  animation: btp-fake 8s linear infinite;
 }
 /* Off screen: hold every animation still. */
 .btp-cover:not([data-active]) * {
@@ -384,6 +419,40 @@
     animation: none !important;
   }
 }
+@keyframes btp-clip-first {
+  0%, 47% { opacity: 1; }
+  50%, 97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes btp-clip-second {
+  0%, 47% { opacity: 0; }
+  50%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes btp-scan {
+  0% { transform: translateY(0); opacity: 1; }
+  55% { transform: translateY(124px); opacity: 1; }
+  57%, 100% { transform: translateY(124px); opacity: 0; }
+}
+@keyframes btp-pending {
+  0%, 52% { opacity: 1; }
+  56%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes btp-real {
+  0%, 26% { opacity: 0; }
+  28%, 47% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes btp-fake {
+  0%, 76% { opacity: 0; }
+  78%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes btp-dot {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
 @keyframes btp-bar {
   from { transform: scaleY(0.35); }
   to { transform: scaleY(1); }
@@ -391,18 +460,4 @@
 @keyframes btp-talk {
   from { transform: translateY(0); }
   to { transform: translateY(1.1px); }
-}
-@keyframes btp-real {
-  0%, 44% { opacity: 0; }
-  47%, 94% { opacity: 1; }
-  97%, 100% { opacity: 0; }
-}
-@keyframes btp-fake {
-  0%, 44% { opacity: 1; }
-  47%, 94% { opacity: 0; }
-  97%, 100% { opacity: 1; }
-}
-@keyframes btp-scan {
-  from { transform: translateY(0); }
-  to { transform: translateY(124px); }
 }
