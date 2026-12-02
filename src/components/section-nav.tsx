@@ -98,10 +98,10 @@ export function SectionNav() {
           : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-6">
         <a
           href="/#top"
-          className="rounded-sm font-serif text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="shrink-0 whitespace-nowrap rounded-sm font-serif text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {DATA.name}
         </a>
@@ -119,6 +119,7 @@ export function SectionNav() {
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
                         LINK_CLASS,
+                        "whitespace-nowrap",
                         isActive ? "text-primary" : "text-foreground"
                       )}
                     >
@@ -178,7 +179,7 @@ export function SectionNav() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="border-t border-border md:hidden"
           >
-            <nav aria-label="Sections menu" className="mx-auto max-w-2xl px-6 py-3">
+            <nav aria-label="Sections menu" className="mx-auto max-w-4xl px-6 py-3">
               <ul className="flex flex-col">
                 {sections.map((section) => {
                   const isActive = active === section.id;
