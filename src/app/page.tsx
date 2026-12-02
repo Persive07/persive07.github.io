@@ -10,12 +10,10 @@ import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
 import { NEW_TAB_LINKS } from "@/lib/markdown";
+import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
-
-const CHIP_CLASS =
-  "border bg-background border-border ring-2 ring-border/20 rounded-xl min-h-8 py-1 w-fit px-4 flex flex-wrap items-center gap-x-2 text-foreground text-sm font-medium";
 
 // Tells search engines what this site is and who it is about (shown to
 // Google, not to visitors): the site's name, the main photo for result
@@ -209,36 +207,38 @@ export default function Page() {
       </Section>
 
       <Section id="hobbies">
-        <div className="flex flex-wrap gap-2">
-          {DATA.hobbies.map((hobby, id) => {
-            const label = (
-              <>
-                <span>{hobby.name}</span>
-                {hobby.detail && (
-                  <span className="text-muted-foreground font-normal">
-                    · {hobby.detail}
-                  </span>
-                )}
-              </>
-            );
-            return (
-              <BlurFade key={hobby.name} inView delay={0.1 + id * 0.04}>
+        <BlurFade inView delay={0.1}>
+          {/* On phones, long hobbies wrap: tighter lines inside a hobby and
+              more space between hobbies keep each one reading as one item. */}
+          <ul className="flex flex-wrap items-baseline gap-x-7 gap-y-3 font-serif text-xl font-medium leading-tight tracking-tight text-foreground sm:gap-y-1 sm:text-[22px] sm:leading-snug">
+            {DATA.hobbies.map((hobby) => (
+              <li key={hobby.name}>
                 {hobby.href ? (
                   <a
                     href={hobby.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${CHIP_CLASS} hover:bg-muted transition-colors`}
+                    className="group inline-flex items-baseline gap-1 underline decoration-primary/50 decoration-1 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-primary"
                   >
-                    {label}
+                    {hobby.name}
+                    <ArrowUpRight
+                      className="size-4 self-center text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
                   </a>
                 ) : (
-                  <div className={CHIP_CLASS}>{label}</div>
+                  hobby.name
                 )}
-              </BlurFade>
-            );
-          })}
-        </div>
+                {hobby.detail && (
+                  <span className="font-sans text-base font-normal text-muted-foreground">
+                    {" "}
+                    · {hobby.detail}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
       </Section>
 
       <Section id="photos">

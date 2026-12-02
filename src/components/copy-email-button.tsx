@@ -23,7 +23,7 @@ function legacyCopy(text: string): boolean {
 }
 
 /**
- * Footer "Email" pill: copies the address instead of opening a mail app.
+ * Footer "Email" link: copies the address instead of opening a mail app.
  * If copying fails entirely, it falls back to the mailto link.
  */
 export function CopyEmailButton({
@@ -32,8 +32,11 @@ export function CopyEmailButton({
   className,
 }: {
   email: string;
-  /** Rendered icon element (a component can't be passed from a server component). */
-  icon: React.ReactNode;
+  /**
+   * Optional rendered icon element (a component can't be passed from a
+   * server component). When given, it turns into a tick after copying.
+   */
+  icon?: React.ReactNode;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -70,12 +73,8 @@ export function CopyEmailButton({
       aria-label={`Copy email address ${email}`}
       className={className}
     >
-      {copied ? (
-        <Check className="size-4 text-primary" aria-hidden />
-      ) : (
-        icon
-      )}
-      {/* Both labels share one grid cell so the pill keeps its width. */}
+      {icon && (copied ? <Check className="size-4 text-primary" aria-hidden /> : icon)}
+      {/* Both labels share one grid cell so the button keeps its width. */}
       <span className="grid">
         <span
           className={`col-start-1 row-start-1 transition-opacity duration-200 ${copied ? "opacity-0" : "opacity-100"}`}

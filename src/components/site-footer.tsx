@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileTextIcon } from "lucide-react";
+import { Fragment } from "react";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { DATA } from "@/data/resume";
 
@@ -21,49 +21,42 @@ const BUILT_ISO = new Intl.DateTimeFormat("en-CA", {
 }).format(BUILT_AT);
 
 const LINK_CLASS =
-  "group inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function SiteFooter() {
   const links = [
-    { name: "Resume", url: DATA.resumeUrl, icon: FileTextIcon, newTab: true },
+    { name: "Resume", url: DATA.resumeUrl },
     ...Object.values(DATA.contact.social).map((social) => ({
       name: social.name,
       url: social.url,
-      icon: social.icon,
-      newTab: social.url.startsWith("http"),
     })),
   ];
 
   return (
     <footer className="mt-24 flex flex-col items-center gap-8 border-t pt-10">
-      <nav aria-label="Links" className="flex flex-wrap justify-center gap-2">
-        {links.map(({ name, url, icon: Icon, newTab }) =>
-          url.startsWith("mailto:") ? (
-            <CopyEmailButton
-              key={name}
-              email={DATA.contact.email}
-              icon={<Icon className="size-4" />}
-              className={LINK_CLASS}
-            />
-          ) : (
-            <a
-              key={name}
-              href={url}
-              target={newTab ? "_blank" : undefined}
-              rel={newTab ? "noopener noreferrer" : undefined}
-              className={LINK_CLASS}
-            >
-              <Icon className="size-4" />
-              {name}
-              {newTab && (
-                <ArrowUpRight
-                  className="size-3.5 -ml-0.5 opacity-50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                  aria-hidden
-                />
-              )}
-            </a>
-          )
-        )}
+      <nav
+        aria-label="Links"
+        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+      >
+        {links.map(({ name, url }, id) => (
+          <Fragment key={name}>
+            {id > 0 && (
+              <span aria-hidden className="h-4 w-px bg-muted-foreground/40" />
+            )}
+            {url.startsWith("mailto:") ? (
+              <CopyEmailButton email={DATA.contact.email} className={LINK_CLASS} />
+            ) : (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK_CLASS}
+              >
+                {name}
+              </a>
+            )}
+          </Fragment>
+        ))}
       </nav>
 
       <div className="flex flex-col items-center gap-1 text-xs text-muted-foreground sm:flex-row sm:gap-3">
