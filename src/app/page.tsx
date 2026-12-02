@@ -33,10 +33,10 @@ export default function Page() {
                 text={DATA.description}
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2">
-                <span className="group inline-flex w-fit items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm ring-2 ring-border/20 transition-colors hover:bg-muted">
-                  <span className="relative flex size-2">
+                <span className="group inline-flex w-fit items-center gap-2.5 rounded-full border bg-background px-4 py-1.5 text-sm md:text-base font-medium text-foreground shadow-sm ring-2 ring-border/20 transition-colors hover:bg-muted">
+                  <span className="relative flex size-2.5">
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                    <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                    <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
                   </span>
                   {DATA.badge}
                 </span>

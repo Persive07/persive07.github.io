@@ -109,10 +109,11 @@ export const DATA: {
   avatarUrl: "/me.jpeg",
   interests: [
     "Computer Vision",
-    "Machine Learning",
-    "Deep Learning",
     "Multimodal Learning",
-    "Software Engineering",
+    "Vision Language Models",
+    "Machine Learning",
+    "Edge Computing",
+    "Computer Systems",
   ],
   navbar: [
     { href: "#", icon: HomeIcon, label: "Home" },
