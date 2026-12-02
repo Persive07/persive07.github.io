@@ -90,7 +90,7 @@ export const DATA: {
   initials: string;
   url: string;
   description: string;
-  /** Small badge shown under the description. */
+  /** Short line shown under the description (with a light sweeping across it). */
   badge: string;
   /** Words that rotate in the line under the description. */
   rotatingPrefix: string;
@@ -243,10 +243,6 @@ export const DATA: {
   ],
 
   hobbies: [
-    {
-      name: "Competitive Programming",
-      href: "https://codeforces.com/profile/persive_007",
-    },
     { name: "Travelling and exploring new places" },
     { name: "Nature photography" },
     { name: "Watching cricket, football and Formula 1" },

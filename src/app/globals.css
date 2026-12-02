@@ -244,53 +244,66 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Light that travels around a rounded border (HP badge)              */
+/* Light that sweeps across text (the HP line under the description)  */
 /* ------------------------------------------------------------------ */
-@property --beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
-.beam-border {
-  position: relative;
-  isolation: isolate;
-}
-
-.beam-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  padding: 1.5px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg,
-    transparent 250deg,
-    var(--primary) 310deg,
-    #89b4fa 345deg,
-    transparent 360deg
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 40%,
+    var(--primary) 50%,
+    var(--foreground) 60%
   );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: beam-spin 3.5s linear infinite;
-  pointer-events: none;
-  z-index: 1;
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 3.5s linear infinite;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .beam-border::before {
+  .shimmer-text {
     animation: none;
+    background: none;
+    color: var(--foreground);
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Inline lists (interests, hobbies) with thin lines between items.   */
+/* Each item draws its line on its left; the wrapper clips the lines  */
+/* of items that start a row, so lines only ever sit between items.   */
+/* ------------------------------------------------------------------ */
+.inline-list {
+  overflow: hidden;
+}
+.inline-list > ul {
+  margin-left: -15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+}
+.inline-list > ul > li {
+  position: relative;
+  padding-left: 15px;
+}
+.inline-list > ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.27em;
+  height: 0.85em;
+  width: 1px;
+  background: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
 }
 
 /* ------------------------------------------------------------------------ */

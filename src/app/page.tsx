@@ -1,7 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { HpBadge } from "@/components/hp-badge";
 import { LogoImage } from "@/components/logo-image";
 import { RotatingWords } from "@/components/rotating-words";
 import { SectionHeader } from "@/components/section-header";
@@ -108,7 +107,10 @@ export default function Page() {
                 />
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 3} className="mt-3">
-                <HpBadge text={DATA.badge} />
+                <p className="flex items-center gap-3 text-base font-medium md:text-lg">
+                  <span aria-hidden className="h-px w-6 bg-primary" />
+                  <span className="shimmer-text">{DATA.badge}</span>
+                </p>
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
@@ -139,8 +141,8 @@ export default function Page() {
               Areas I&apos;m interested in
             </p>
           </BlurFade>
-          <BlurFade inView delay={0.2}>
-            <ul className="flex flex-wrap items-baseline gap-x-7 gap-y-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[22px]">
+          <BlurFade inView delay={0.2} className="inline-list">
+            <ul className="gap-y-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[22px]">
               {DATA.interests.map((interest) => (
                 <li key={interest}>{interest}</li>
               ))}
@@ -167,18 +169,20 @@ export default function Page() {
                     fallback={education.logoText}
                     fill={education.logoFill}
                   />
-                  <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <div className="font-semibold leading-none">
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold leading-tight">
                       {education.school}
                     </div>
-                    {education.lines.map((line) => (
-                      <div
-                        key={line}
-                        className="font-sans text-sm text-muted-foreground"
-                      >
-                        {line}
-                      </div>
-                    ))}
+                    <div className="mt-1.5">
+                      {education.lines.map((line) => (
+                        <div
+                          key={line}
+                          className="font-sans text-sm leading-5 text-muted-foreground"
+                        >
+                          {line}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
@@ -207,10 +211,10 @@ export default function Page() {
       </Section>
 
       <Section id="hobbies">
-        <BlurFade inView delay={0.1}>
+        <BlurFade inView delay={0.1} className="inline-list">
           {/* On phones, long hobbies wrap: tighter lines inside a hobby and
               more space between hobbies keep each one reading as one item. */}
-          <ul className="flex flex-wrap items-baseline gap-x-7 gap-y-3 font-serif text-xl font-medium leading-tight tracking-tight text-foreground sm:gap-y-1 sm:text-[22px] sm:leading-snug">
+          <ul className="gap-y-3 font-serif text-xl font-medium leading-tight tracking-tight text-foreground sm:gap-y-1 sm:text-[22px] sm:leading-snug">
             {DATA.hobbies.map((hobby) => (
               <li key={hobby.name}>
                 {hobby.href ? (
