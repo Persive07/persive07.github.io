@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { DeepfakeCover } from "@/components/deepfake-cover";
+import { DEEPFAKE_COVER_ASPECT } from "@/components/deepfake-cover-shape";
 import { Icons } from "@/components/icons";
 import { FileTextIcon } from "lucide-react";
 
@@ -54,6 +55,8 @@ export interface Project {
   cover?: ReactNode;
   /** Which part of the image stays visible when it is cropped. */
   imagePosition?: "top" | "center";
+  /** Shape of the image frame (width ÷ height). Defaults to 5 ÷ 3. */
+  aspect?: number;
   links: { type: string; href: string; icon: ReactNode }[];
 }
 
@@ -216,6 +219,7 @@ export const DATA: {
         "A lightweight detector for audio-visual talking-head deepfakes, built on frozen CLIP, DINOv3 and WavLM encoders. It combines appearance cues with a face–voice consistency score and reaches 94.52% accuracy on generators it never saw in training, ahead of the 11B-parameter Omni-Fake-R1 (86.52%) with 40× fewer parameters.",
       href: "/btp-poster.pdf",
       cover: <DeepfakeCover />,
+      aspect: DEEPFAKE_COVER_ASPECT,
       links: [
         {
           type: "Poster",

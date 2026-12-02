@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { COVER_VIEWBOX } from "./deepfake-cover-shape";
 
 /*
  * Cover for the Bachelor thesis card: a flat illustration. Two people take
@@ -143,7 +144,7 @@ export function DeepfakeCover() {
       className="btp-cover relative h-full w-full overflow-hidden"
     >
       <svg
-        viewBox="0 0 320 192"
+        viewBox={COVER_VIEWBOX}
         className="h-full w-full font-sans"
         role="img"
         aria-label="A person's face and voice go into the detector, which says whether the clip is real or fake"

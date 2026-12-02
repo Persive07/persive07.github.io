@@ -13,14 +13,21 @@ import Markdown from "react-markdown";
  * the text.
  */
 
+const DEFAULT_ASPECT = 5 / 3;
+
 function Media({ project }: { project: Project }) {
+  const aspect = project.aspect ?? DEFAULT_ASPECT;
+  // Every frame has the same height beside the text: a 5:3 frame takes half
+  // the row, and a narrower frame takes proportionally less.
+  const width = `${((50 * aspect) / DEFAULT_ASPECT).toFixed(2)}%`;
   return (
     <a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${project.title}`}
-      className="block aspect-[5/3] w-full flex-none overflow-hidden rounded-xl border border-border md:w-1/2"
+      style={{ aspectRatio: aspect, "--media-w": width } as React.CSSProperties}
+      className="block w-full flex-none overflow-hidden rounded-xl border border-border md:w-[var(--media-w)]"
     >
       {project.cover ? (
         project.cover
