@@ -11,6 +11,7 @@ import { DATA } from "@/data/resume";
 import { NEW_TAB_LINKS } from "@/lib/markdown";
 import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
+import { Fragment } from "react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -179,7 +180,15 @@ export default function Page() {
                           key={line}
                           className="font-sans text-sm leading-5 text-muted-foreground"
                         >
-                          {line}
+                          {/* Keep "CGPA 9.28" together when the line wraps */}
+                          {line.split(" · ").map((part, i) => (
+                            <Fragment key={part}>
+                              {i > 0 && " · "}
+                              <span className={i > 0 ? "whitespace-nowrap" : undefined}>
+                                {part}
+                              </span>
+                            </Fragment>
+                          ))}
                         </div>
                       ))}
                     </div>
