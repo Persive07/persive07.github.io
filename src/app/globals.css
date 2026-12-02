@@ -298,13 +298,53 @@
 /* ------------------------------------------------------------------------ */
 .btp-cover {
   --c-audio: #1e66f5;
+  --c-real: #40a02b;
+  --c-fake: #d20f39;
   background:
-    radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(circle at 35% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
     radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.8px, transparent 0.9px) 0 0 / 12px 12px,
     linear-gradient(160deg, var(--card), var(--muted));
 }
 .dark .btp-cover {
   --c-audio: #89b4fa;
+  --c-real: #a6e3a1;
+  --c-fake: #f38ba8;
+}
+.btp-cover .btp-arrow {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btp-cover .btp-verdict text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.btp-cover .btp-real rect {
+  fill: color-mix(in oklab, var(--c-real) 16%, var(--background));
+  stroke: var(--c-real);
+  stroke-width: 1.2;
+}
+.btp-cover .btp-real text {
+  fill: var(--c-real);
+}
+.btp-cover .btp-fake rect {
+  fill: color-mix(in oklab, var(--c-fake) 16%, var(--background));
+  stroke: var(--c-fake);
+  stroke-width: 1.2;
+}
+.btp-cover .btp-fake text {
+  fill: var(--c-fake);
+}
+/* One prediction per scan: it changes as the scan line finishes a pass. */
+.btp-cover .btp-real {
+  opacity: 0;
+  animation: btp-real 6s linear infinite;
+}
+.btp-cover .btp-fake {
+  animation: btp-fake 6s linear infinite;
 }
 .btp-cover .btp-face circle {
   fill: var(--primary);
@@ -333,7 +373,7 @@
   animation: btp-talk 0.45s ease-in-out infinite alternate;
 }
 .btp-cover .btp-scan {
-  animation: btp-scan 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: btp-scan 3s linear infinite;
 }
 /* Off screen: hold every animation still. */
 .btp-cover:not([data-active]) * {
@@ -351,6 +391,16 @@
 @keyframes btp-talk {
   from { transform: translateY(0); }
   to { transform: translateY(1.1px); }
+}
+@keyframes btp-real {
+  0%, 44% { opacity: 0; }
+  47%, 94% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes btp-fake {
+  0%, 44% { opacity: 1; }
+  47%, 94% { opacity: 0; }
+  97%, 100% { opacity: 1; }
 }
 @keyframes btp-scan {
   from { transform: translateY(0); }

@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 /*
  * Cover for the Bachelor thesis card: a tracked face (landmark dots inside
- * detection brackets) with a scan line, and the voice track under it.
- * Colours come from the site's theme; the animation pauses off screen and
- * when motion is reduced.
+ * detection brackets) with a scan line and the voice track under it, then an
+ * arrow to the model's prediction, which switches between REAL and FAKE after
+ * each scan. Colours come from the site's theme; the animation pauses off
+ * screen and when motion is reduced.
  */
 
 // Face landmarks (drawn around 62,73 and scaled up below).
@@ -62,13 +63,13 @@ export function DeepfakeCover() {
     >
       <svg
         viewBox="0 0 320 192"
-        className="h-full w-full"
+        className="h-full w-full font-mono"
         role="img"
-        aria-label="A tracked face and its voice track"
+        aria-label="Face and voice go into the detector, which predicts real or fake"
       >
         <defs>
           <clipPath id="btp-face-clip">
-            <rect x={104} y={30} width={112} height={104} />
+            <rect x={56} y={30} width={112} height={104} />
           </clipPath>
           <linearGradient id="btp-scan" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
@@ -77,7 +78,7 @@ export function DeepfakeCover() {
           </linearGradient>
         </defs>
 
-        <g transform="translate(160 82) scale(2.4) translate(-62 -73)" className="btp-face">
+        <g transform="translate(112 82) scale(2.4) translate(-62 -73)" className="btp-face">
           <g className="btp-mesh">
             <Line points={JAW} />
             <Line points={BROWS.slice(0, 3)} />
@@ -103,12 +104,12 @@ export function DeepfakeCover() {
 
         <path
           className="btp-bracket"
-          d="M104 44 V30 H118 M202 30 H216 V44 M216 120 V134 H202 M118 134 H104 V120"
+          d="M56 44 V30 H70 M154 30 H168 V44 M168 120 V134 H154 M70 134 H56 V120"
         />
 
         <g clipPath="url(#btp-face-clip)">
           <g className="btp-scan">
-            <rect x={104} y={10} width={112} height={20} fill="url(#btp-scan)" />
+            <rect x={56} y={10} width={112} height={20} fill="url(#btp-scan)" />
           </g>
         </g>
 
@@ -116,7 +117,7 @@ export function DeepfakeCover() {
           {BARS.map((h, i) => (
             <rect
               key={i}
-              x={102 + i * 8}
+              x={54 + i * 8}
               y={162 - h / 2}
               width={4}
               height={h}
@@ -124,6 +125,25 @@ export function DeepfakeCover() {
               style={{ animationDelay: `${-(i * 137) % 900}ms` }}
             />
           ))}
+        </g>
+
+        {/* Face and voice join into one arrow to the prediction */}
+        <path
+          className="btp-arrow"
+          d="M178 82 C 194 82, 190 122, 206 122 M178 162 C 194 162, 190 122, 206 122 H226 M220 116 L226 122 L220 128"
+        />
+
+        <g className="btp-verdict btp-real">
+          <rect x={234} y={109} width={64} height={26} rx={13} />
+          <text x={266} y={126} textAnchor="middle">
+            REAL
+          </text>
+        </g>
+        <g className="btp-verdict btp-fake">
+          <rect x={234} y={109} width={64} height={26} rx={13} />
+          <text x={266} y={126} textAnchor="middle">
+            FAKE
+          </text>
         </g>
       </svg>
     </div>
