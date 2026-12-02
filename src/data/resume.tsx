@@ -163,7 +163,7 @@ export const DATA: {
     {
       id: "btp",
       org: "IIT Guwahati",
-      title: "Undergraduate Researcher, under Prof. Prashant W. Patil",
+      title: "Undergrad Researcher, under Prof. Prashant W. Patil",
       location: "Guwahati, India",
       dates: "Aug 2026 – Present",
       logoUrl: "/iitg.png",
