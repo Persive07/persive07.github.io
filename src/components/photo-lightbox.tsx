@@ -6,9 +6,10 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/data/resume";
+import { cn } from "@/lib/utils";
 
 const BUTTON_CLASS =
-  "inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+  "size-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
 /**
  * Full-screen photo viewer.
@@ -116,7 +117,7 @@ export function PhotoLightbox({
             ref={closeRef}
             type="button"
             aria-label="Close photo viewer"
-            className={`${BUTTON_CLASS} absolute right-4 top-4`}
+            className={cn(BUTTON_CLASS, "absolute right-4 top-4 inline-flex")}
             onClick={(e) => {
               e.stopPropagation();
               onClose();
@@ -130,7 +131,7 @@ export function PhotoLightbox({
               <button
                 type="button"
                 aria-label="Previous photo"
-                className={`${BUTTON_CLASS} absolute left-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex`}
+                className={cn(BUTTON_CLASS, "absolute left-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex")}
                 onClick={(e) => {
                   e.stopPropagation();
                   show(-1);
@@ -141,7 +142,7 @@ export function PhotoLightbox({
               <button
                 type="button"
                 aria-label="Next photo"
-                className={`${BUTTON_CLASS} absolute right-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex`}
+                className={cn(BUTTON_CLASS, "absolute right-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex")}
                 onClick={(e) => {
                   e.stopPropagation();
                   show(1);
@@ -158,7 +159,7 @@ export function PhotoLightbox({
                 <button
                   type="button"
                   aria-label="Previous photo"
-                  className={`${BUTTON_CLASS} sm:hidden`}
+                  className={cn(BUTTON_CLASS, "inline-flex sm:hidden")}
                   onClick={() => show(-1)}
                 >
                   <ChevronLeft className="size-5" aria-hidden />
@@ -172,7 +173,7 @@ export function PhotoLightbox({
                 <button
                   type="button"
                   aria-label="Next photo"
-                  className={`${BUTTON_CLASS} sm:hidden`}
+                  className={cn(BUTTON_CLASS, "inline-flex sm:hidden")}
                   onClick={() => show(1)}
                 >
                   <ChevronRight className="size-5" aria-hidden />
