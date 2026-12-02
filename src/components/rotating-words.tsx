@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export function RotatingWords({
   prefix,
   words,
-  interval = 2200,
+  interval = 1500,
   className,
 }: {
   prefix: string;
@@ -68,7 +68,7 @@ export function RotatingWords({
                   ? { opacity: 0 }
                   : { opacity: 0, y: "-60%", filter: "blur(8px)" }
               }
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
               {word}
             </motion.span>

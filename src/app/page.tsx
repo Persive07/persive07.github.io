@@ -86,7 +86,7 @@ export default function Page() {
                 />
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 3} className="mt-3">
-                <HpBadge text={DATA.badge} note={DATA.badgeNote} />
+                <HpBadge text={DATA.badge} />
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">

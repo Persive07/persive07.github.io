@@ -91,8 +91,6 @@ export const DATA: {
   description: string;
   /** Small badge shown under the description. */
   badge: string;
-  /** Message shown when someone hovers over the badge. */
-  badgeNote: string;
   /** Words that rotate in the line under the description. */
   rotatingPrefix: string;
   /** Resume PDF in /public, linked from the footer. */
@@ -117,7 +115,6 @@ export const DATA: {
   url: "https://persive07.github.io",
   description: "Data Science & AI undergrad at IIT Guwahati.",
   badge: "Incoming AI @ HP",
-  badgeNote: "Offer received through IIT Guwahati placements, Dec 2026",
   rotatingPrefix: "Interested in",
   resumeUrl: "/resume.pdf",
   summary:
@@ -128,7 +125,7 @@ export const DATA: {
     "Multimodal Learning",
     "Vision Language Models",
     "Machine Learning",
-    "Edge Computing",
+    "Edge AI",
     "Computer Systems",
   ],
   // Order here = order in the navigation bar. Each id must match a section on the page.

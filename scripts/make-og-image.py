@@ -19,7 +19,6 @@ OVERLAY = (127, 132, 156)  # #7f849c
 SURFACE = (49, 50, 68)     # #313244
 TEAL = (148, 226, 213)     # #94e2d5
 BLUE = (137, 180, 250)     # #89b4fa
-GREEN = (166, 227, 161)    # #a6e3a1
 
 
 def variable_font(name, size, **axes):
@@ -99,19 +98,18 @@ for x in range(img.size[0]):
     gd.line([(x, 0), (x, img.size[1])], fill=tuple(int(TEAL[i] + (BLUE[i] - TEAL[i]) * t) for i in range(3)))
 img.paste(grad, (0, 0), mask)
 
-# Badge: "● Incoming AI @ HP"
+# Badge: "Incoming AI @ HP"
 badge_f = dm_sans(27 * S, 500)
 badge = "Incoming AI @ HP"
-pad_x, dot = 26 * S, 14 * S
-bw = pad_x + dot + 14 * S + text_w(badge, badge_f) + pad_x
+pad_x = 28 * S
+bw = pad_x + text_w(badge, badge_f) + pad_x
 bh = 58 * S
 bx, by = LEFT, 412 * S
 border = tuple(int(BASE[i] + (TEXT[i] - BASE[i]) * 0.22) for i in range(3))
 d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=bh // 2, fill=SURFACE, outline=border, width=2 * S)
 cy = by + bh // 2
-d.ellipse([bx + pad_x, cy - dot // 2, bx + pad_x + dot, cy + dot // 2], fill=GREEN)
-_, t, _, b = d.textbbox((0, 0), badge, font=badge_f)
-d.text((bx + pad_x + dot + 14 * S, cy - (t + b) // 2), badge, font=badge_f, fill=TEXT)
+l, t, _, b = d.textbbox((0, 0), badge, font=badge_f)
+d.text((bx + pad_x - l, cy - (t + b) // 2), badge, font=badge_f, fill=TEXT)
 
 # Site address
 d.text((LEFT, 545 * S), "persive07.github.io", font=dm_mono(23 * S), fill=OVERLAY)
