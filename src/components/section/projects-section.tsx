@@ -56,15 +56,7 @@ function Row({ project, index }: { project: Project; index: number }) {
     >
       <Media project={project} />
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
-          {label.map((part, i) => (
-            <span key={part} className="whitespace-nowrap">
-              {i > 0 && " · "}
-              {part}
-            </span>
-          ))}
-        </p>
-        <h3 className="mt-2 font-serif text-[22px] font-medium leading-tight tracking-tight text-foreground">
+        <h3 className="font-serif text-[22px] font-medium leading-tight tracking-tight text-foreground">
           <a
             href={project.href}
             target="_blank"
@@ -74,6 +66,14 @@ function Row({ project, index }: { project: Project; index: number }) {
             {project.title}
           </a>
         </h3>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
+          {label.map((part, i) => (
+            <span key={part} className="whitespace-nowrap">
+              {i > 0 && " · "}
+              {part}
+            </span>
+          ))}
+        </p>
         <div className="mt-2.5 text-pretty text-sm leading-relaxed text-muted-foreground">
           <Markdown components={NEW_TAB_LINKS}>{project.description}</Markdown>
         </div>
