@@ -88,7 +88,7 @@ export function ProjectCard({
         className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%)",
+            "radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)",
         }}
       />
       <div className="relative shrink-0">
