@@ -1,6 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { HobbyMarquee } from "@/components/hobby-marquee";
 import { LogoImage } from "@/components/logo-image";
 import { RotatingWords } from "@/components/rotating-words";
 import { SectionHeader } from "@/components/section-header";
@@ -9,7 +10,6 @@ import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
 import { NEW_TAB_LINKS } from "@/lib/markdown";
-import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 import { Fragment } from "react";
 
@@ -108,7 +108,8 @@ export default function Page() {
                 />
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 3} className="mt-3">
-                <p className="text-base font-medium md:text-lg">
+                <p className="flex items-center gap-3 text-base font-medium md:text-lg">
+                  <span aria-hidden className="h-px w-6 bg-primary" />
                   <span className="shimmer-text">{DATA.badge}</span>
                 </p>
               </BlurFade>
@@ -219,35 +220,8 @@ export default function Page() {
       </Section>
 
       <Section id="hobbies">
-        <BlurFade inView delay={0.1} className="inline-list">
-          <ul className="gap-y-1 font-serif text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl">
-            {DATA.hobbies.map((hobby) => (
-              <li key={hobby.name}>
-                {hobby.href ? (
-                  <a
-                    href={hobby.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-baseline gap-1 underline decoration-primary/50 decoration-1 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-primary"
-                  >
-                    {hobby.name}
-                    <ArrowUpRight
-                      className="size-4 self-center text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden
-                    />
-                  </a>
-                ) : (
-                  hobby.name
-                )}
-                {hobby.detail && (
-                  <span className="font-sans text-base font-normal text-muted-foreground">
-                    {" "}
-                    · {hobby.detail}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+        <BlurFade inView delay={0.1}>
+          <HobbyMarquee hobbies={DATA.hobbies} />
         </BlurFade>
       </Section>
 

@@ -9,12 +9,20 @@ const BUILT_YEAR = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "Asia/Kolkata",
 }).format(BUILT_AT);
-const BUILT_DATE = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Kolkata",
-}).format(BUILT_AT);
+// "3 Dec 2026": short month names written out, so every month has three
+// letters (the built-in British format writes September as "Sept").
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const BUILT_PARTS = Object.fromEntries(
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  })
+    .formatToParts(BUILT_AT)
+    .map((part) => [part.type, part.value])
+);
+const BUILT_DATE = `${Number(BUILT_PARTS.day)} ${MONTHS[Number(BUILT_PARTS.month) - 1]} ${BUILT_PARTS.year}`;
 // YYYY-MM-DD in India time, for the machine-readable <time> tag.
 const BUILT_ISO = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",

@@ -306,6 +306,59 @@
   background: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
 }
 
+/* ------------------------------------------------------------------ */
+/* Hobbies strip that scrolls sideways (src/components/hobby-marquee) */
+/* ------------------------------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+/* Each copy ends with the same gap it has between items, so the seam
+   where the copies meet looks like any other gap. */
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  line-height: 2;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .marquee-group[aria-hidden] {
+    display: none;
+  }
+  .marquee-group > li:last-child > [aria-hidden] {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------------------ */
 /* Bachelor thesis cover (src/components/deepfake-cover.tsx)                */
 /* ------------------------------------------------------------------------ */
