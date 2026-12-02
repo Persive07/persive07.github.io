@@ -83,8 +83,6 @@ export const DATA: {
   description: string;
   /** Small badge shown under the description. */
   badge: string;
-  /** Resume PDF in /public, linked from the top of the page and the menu. */
-  resumeUrl: string;
   summary: string;
   avatarUrl: string;
   interests: string[];
@@ -106,7 +104,6 @@ export const DATA: {
   url: "https://persive07.github.io",
   description: "Data Science & AI undergrad at IIT Guwahati.",
   badge: "Incoming AI @ HP",
-  resumeUrl: "/resume.pdf",
   summary:
     "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I'm interested in machine learning and computer vision, and in the software engineering it takes to turn ideas into products people actually use.",
   avatarUrl: "/me.jpeg",
