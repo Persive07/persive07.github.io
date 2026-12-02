@@ -83,6 +83,8 @@ export const DATA: {
   description: string;
   /** Small badge shown under the description. */
   badge: string;
+  /** Resume PDF in /public, linked from the top of the page and the menu. */
+  resumeUrl: string;
   summary: string;
   avatarUrl: string;
   interests: string[];
@@ -102,9 +104,9 @@ export const DATA: {
   firstName: "Cherish",
   initials: "BC",
   url: "https://persive07.github.io",
-  description:
-    "Data Science & AI undergrad at IIT Guwahati. Previously a Software Engineering Intern at Google.",
+  description: "Data Science & AI undergrad at IIT Guwahati.",
   badge: "Incoming AI @ HP",
+  resumeUrl: "/resume.pdf",
   summary:
     "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I enjoy work where machine learning meets solid engineering: from backend infrastructure at [Google](#work), to fuzzy clustering research at [Hanyang University](#work) in Seoul, to multimodal deepfake detection for my [bachelor thesis](#projects).",
   avatarUrl: "/me.jpeg",
@@ -115,7 +117,10 @@ export const DATA: {
     "Multimodal Learning",
     "Software Engineering",
   ],
-  navbar: [{ href: "#", icon: HomeIcon, label: "Home" }],
+  navbar: [
+    { href: "#", icon: HomeIcon, label: "Home" },
+    { href: "/resume.pdf", icon: FileTextIcon, label: "Resume" },
+  ],
   contact: {
     email: "cherishbilla28@gmail.com",
     social: {

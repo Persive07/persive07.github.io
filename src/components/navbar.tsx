@@ -14,7 +14,9 @@ export default function Navbar() {
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
       <Dock className="z-50 pointer-events-auto relative h-14 p-2 w-fit mx-auto flex gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5">
         {DATA.navbar.map((item) => {
-          const isExternal = item.href.startsWith("http");
+          // Other sites and files (like the resume PDF) open in a new tab.
+          const isExternal =
+            item.href.startsWith("http") || item.href.endsWith(".pdf");
           return (
             <Tooltip key={item.href}>
               <TooltipTrigger asChild>

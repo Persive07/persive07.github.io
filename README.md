@@ -17,6 +17,7 @@ Images live in `public/`:
 | `btp-poster.jpg` | Poster image on the thesis project card |
 | `code-for-good.jpg` | Photo on the Code for Good project card |
 | `btp-poster.pdf` | Full poster that opens when you click the preview |
+| `resume.pdf` | Resume linked from the top of the page and the menu (phone number removed). To update it, replace this file with your new PDF. |
 | `photos/*.jpg` | "My Recent Travels" photos. Add or move one by editing `photos` in `src/data/resume.tsx` (each entry says which column it goes in and its shape). |
 
 To change a logo, put an image in `public/` and set `logoUrl: "/your-file.png"` on that entry.

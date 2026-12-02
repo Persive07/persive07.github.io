@@ -7,7 +7,7 @@ import Markdown from "react-markdown";
 import ProjectsSection from "@/components/section/projects-section";
 import PhotosSection from "@/components/section/photos-section";
 import WorkSection from "@/components/section/work-section";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileTextIcon } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -33,13 +33,24 @@ export default function Page() {
                 text={DATA.description}
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2">
-                <span className="group inline-flex w-fit items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm ring-2 ring-border/20 transition-colors hover:bg-muted">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                    <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="group inline-flex w-fit items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm ring-2 ring-border/20 transition-colors hover:bg-muted">
+                    <span className="relative flex size-2">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                      <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                    </span>
+                    {DATA.badge}
                   </span>
-                  {DATA.badge}
-                </span>
+                  <a
+                    href={DATA.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border bg-primary px-3 py-1 text-xs font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <FileTextIcon className="size-3.5" aria-hidden />
+                    Resume
+                  </a>
+                </div>
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
