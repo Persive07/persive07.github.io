@@ -108,7 +108,7 @@ export const DATA: {
   badge: "Incoming AI @ HP",
   resumeUrl: "/resume.pdf",
   summary:
-    "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I'm interested in machine learning and computer vision, and in the software engineering it takes to turn ideas into products people actually use. Outside of that, you'll usually find me travelling with a camera, following cricket, football or Formula 1, or trying out a new cuisine.",
+    "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I'm interested in machine learning and computer vision, and in the software engineering it takes to turn ideas into products people actually use.",
   avatarUrl: "/me.jpeg",
   interests: [
     "Computer Vision",
