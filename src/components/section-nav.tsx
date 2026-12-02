@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -23,6 +23,27 @@ export function SectionNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  // Scroll on the same page instead of following the link, so it works
+  // even when the address has extra bits (like ?trk=... from LinkedIn).
+  // From another page (e.g. the 404 page) the link goes to the home page.
+  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setMenuOpen(false);
+    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
+    if (id === "top") {
+      if (!document.getElementById("hero")) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior });
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior, block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  };
 
   // Background on scroll + which section is being read (the last one whose
   // top has passed a line 35% of the way down the screen).
@@ -59,6 +80,16 @@ export function SectionNav() {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
+  }, [sections]);
+
+  // Opening a link like /#photos: jump to that section once the page is ready.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || !sections.some((s) => s.id === id)) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, [sections]);
 
   // Close the phone menu on Esc or a tap outside it.
@@ -101,6 +132,7 @@ export function SectionNav() {
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-6">
         <a
           href="/#top"
+          onClick={(e) => goTo(e, "top")}
           className="shrink-0 whitespace-nowrap rounded-sm font-serif text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {DATA.name}
@@ -117,6 +149,7 @@ export function SectionNav() {
                     <a
                       href={`/#${section.id}`}
                       aria-current={isActive ? "location" : undefined}
+                      onClick={(e) => goTo(e, section.id)}
                       className={cn(
                         LINK_CLASS,
                         "whitespace-nowrap",
@@ -188,7 +221,7 @@ export function SectionNav() {
                       <a
                         href={`/#${section.id}`}
                         aria-current={isActive ? "location" : undefined}
-                        onClick={() => setMenuOpen(false)}
+                        onClick={(e) => goTo(e, section.id)}
                         className={cn(
                           LINK_CLASS,
                           "block py-2.5 text-sm",
