@@ -69,7 +69,7 @@ export default function Page() {
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
+                className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
                 yOffset={8}
                 text={`Hi, I'm ${DATA.firstName}`}
               />
@@ -107,13 +107,13 @@ export default function Page() {
 
       <Section id="about">
         <BlurFade inView delay={0.1}>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+          <div className="text-pretty text-[17px] leading-relaxed text-muted-foreground">
             <Markdown>{DATA.summary}</Markdown>
           </div>
         </BlurFade>
         <div className="flex flex-col gap-y-3">
           <BlurFade inView delay={0.15}>
-            <p className="text-sm font-medium text-foreground">
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
               Areas I&apos;m interested in
             </p>
           </BlurFade>

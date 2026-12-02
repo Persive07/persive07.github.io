@@ -107,7 +107,7 @@ export function ProjectCard({
                 onClick={(e) => e.stopPropagation()}
               >
                 <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
+                  className="flex items-center gap-1.5 text-xs bg-[#11111b]/85 text-[#cdd6f4] backdrop-blur-sm hover:bg-[#11111b]"
                   variant="default"
                 >
                   {link.icon}

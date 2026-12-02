@@ -21,8 +21,8 @@ export function HpBadge({ text, note }: { text: string; note: string }) {
           className="beam-border group inline-flex w-fit cursor-default items-center gap-2.5 rounded-full border bg-background px-4 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-base"
         >
           <span className="relative flex size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#40a02b] opacity-60 motion-reduce:animate-none dark:bg-[#a6e3a1]" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-[#40a02b] dark:bg-[#a6e3a1]" />
           </span>
           {text}
         </span>

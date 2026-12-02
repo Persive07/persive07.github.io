@@ -56,7 +56,7 @@ export function RotatingWords({
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={word}
-              className="col-start-1 row-start-1 whitespace-nowrap font-semibold bg-linear-to-r from-emerald-600 via-teal-500 to-sky-600 bg-clip-text text-transparent dark:from-emerald-400 dark:via-teal-300 dark:to-sky-400"
+              className="col-start-1 row-start-1 whitespace-nowrap font-semibold bg-linear-to-r from-[#179299] to-[#1e66f5] bg-clip-text text-transparent dark:from-[#94e2d5] dark:to-[#89b4fa]"
               initial={
                 reduceMotion
                   ? { opacity: 0 }

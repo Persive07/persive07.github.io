@@ -5,20 +5,29 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Mono, DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
-const geist = Geist({
+// Body text
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
+// Navigation links and small labels
+const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-mono",
+  weight: ["400", "500"],
+});
+
+// Headings (variable font, so any weight works)
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -81,8 +90,9 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
+          dmSans.variable,
+          dmMono.variable,
+          fraunces.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">
