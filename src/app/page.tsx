@@ -141,24 +141,20 @@ export default function Page() {
               Areas I&apos;m interested in
             </p>
           </BlurFade>
-          <ol className="grid grid-cols-1 gap-x-8 border-t border-border sm:grid-cols-2">
-            {DATA.interests.map((interest, id) => (
-              <li key={interest} className="border-b border-border">
-                <BlurFade
-                  inView
-                  delay={0.2 + id * 0.04}
-                  className="flex items-baseline gap-4 py-3"
-                >
-                  <span className="font-mono text-xs tabular-nums text-primary">
-                    {String(id + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[15px] font-medium text-foreground">
-                    {interest}
-                  </span>
-                </BlurFade>
-              </li>
-            ))}
-          </ol>
+          <BlurFade inView delay={0.2}>
+            <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[22px]">
+              {DATA.interests.map((interest, id) => (
+                <li key={interest} className="inline-flex items-baseline gap-3">
+                  <span>{interest}</span>
+                  {id < DATA.interests.length - 1 && (
+                    <span aria-hidden className="font-mono text-base font-normal text-primary">
+                      /
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </BlurFade>
         </div>
       </Section>
 
