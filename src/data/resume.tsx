@@ -162,19 +162,19 @@ export const DATA: {
   work: [
     {
       id: "btp",
-      org: "Bachelor Thesis, IIT Guwahati",
-      title: "Multimodal Deepfake Detection on Unseen Generators",
+      org: "IIT Guwahati",
+      title: "Undergraduate Researcher, under Prof. Prashant W. Patil",
       location: "Guwahati, India",
       dates: "Aug 2026 – Present",
       logoUrl: "/iitg.png",
       logoFill: true,
       description:
-        "Researching how to build a lightweight detector for multimodal deepfakes that works on unseen generators, under Dr. Prashant W. Patil.",
+        "Bachelor thesis: researching how to build a lightweight detector for multimodal deepfakes that works on unseen generators.",
     },
     {
       id: "google",
       org: "Google",
-      title: "Software Engineering Intern, Workspace Platforms",
+      title: "Software Engineering Intern",
       location: "Bengaluru, India",
       dates: "May 2026 – Jul 2026",
       logoUrl: "/google.svg",
