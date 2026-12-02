@@ -142,16 +142,9 @@ export default function Page() {
             </p>
           </BlurFade>
           <BlurFade inView delay={0.2}>
-            <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[22px]">
-              {DATA.interests.map((interest, id) => (
-                <li key={interest} className="inline-flex items-baseline gap-3">
-                  <span>{interest}</span>
-                  {id < DATA.interests.length - 1 && (
-                    <span aria-hidden className="font-mono text-base font-normal text-primary">
-                      /
-                    </span>
-                  )}
-                </li>
+            <ul className="flex flex-wrap items-baseline gap-x-7 gap-y-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[22px]">
+              {DATA.interests.map((interest) => (
+                <li key={interest}>{interest}</li>
               ))}
             </ul>
           </BlurFade>
