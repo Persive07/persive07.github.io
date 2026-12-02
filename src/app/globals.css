@@ -364,17 +364,17 @@
 }
 
 /*
- * One 4 s loop, 2 s per clip. Each clip's face, voice and prediction switch
+ * One 3 s loop, 1.5 s per clip. Each clip's face, voice and prediction switch
  * together. With reduced motion, the first clip is shown still.
  */
 .btp-cover .btp-clip-second {
   opacity: 0;
 }
 .btp-cover .btp-clip-first {
-  animation: btp-clip-first 4s linear infinite;
+  animation: btp-clip-first 3s linear infinite;
 }
 .btp-cover .btp-clip-second {
-  animation: btp-clip-second 4s linear infinite;
+  animation: btp-clip-second 3s linear infinite;
 }
 /* Off screen: hold every animation still. */
 .btp-cover:not([data-active]) * {

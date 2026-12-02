@@ -17,6 +17,9 @@ const HEAD = { cx: 98, cy: 70, rx: 24, ry: 28 };
 const SHOULDERS =
   "M56 140 C 58 114, 76 106, 98 106 C 120 106, 138 114, 140 140 Z";
 const NECK = { x: 90, y: 90, width: 16, height: 20 };
+// Both people share the same skin tone.
+const SKIN = "#f1c27d";
+const NECK_FILL = "#e3b07a";
 
 const BARS_FIRST = [5, 9, 15, 8, 19, 12, 6, 17, 10, 21, 7, 13, 9, 5, 3];
 const BARS_SECOND = [4, 7, 12, 18, 10, 6, 14, 20, 16, 8, 11, 5, 9, 6, 3];
@@ -52,8 +55,8 @@ function CurlyHairPerson() {
   return (
     <>
       <path d={SHOULDERS} className="btp-shirt-teal" />
-      <rect {...NECK} rx={6} fill="#b97a45" />
-      <ellipse {...HEAD} fill="#c68642" />
+      <rect {...NECK} rx={6} fill={NECK_FILL} />
+      <ellipse {...HEAD} fill={SKIN} />
       <g fill="#2a2433">
         <path d="M74 66 C 72 46, 84 38, 98 38 C 112 38, 124 46, 122 66 C 118 56, 110 51, 98 51 C 86 51, 78 56, 74 66 Z" />
         <circle cx={78} cy={52} r={6.5} />
@@ -69,7 +72,7 @@ function CurlyHairPerson() {
       </g>
       <circle cx={89} cy={72} r={2} fill="#2a2433" />
       <circle cx={107} cy={72} r={2} fill="#2a2433" />
-      <ellipse cx={98} cy={88} rx={5} ry={2.4} fill="#7a3b2e" className="btp-mouth" />
+      <ellipse cx={98} cy={88} rx={5} ry={2.4} fill="#b4554a" className="btp-mouth" />
     </>
   );
 }
@@ -83,8 +86,8 @@ function LongHairPerson() {
         fill="#7b4a2e"
       />
       <path d={SHOULDERS} className="btp-shirt-mauve" />
-      <rect {...NECK} rx={6} fill="#e3b07a" />
-      <ellipse {...HEAD} fill="#f1c27d" />
+      <rect {...NECK} rx={6} fill={NECK_FILL} />
+      <ellipse {...HEAD} fill={SKIN} />
       <path
         d="M74 66 C 74 46, 86 40, 100 40 C 114 40, 124 48, 122 64 C 112 62, 102 54, 98 46 C 94 56, 84 62, 74 66 Z"
         fill="#7b4a2e"
