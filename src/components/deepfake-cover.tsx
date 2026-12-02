@@ -3,126 +3,125 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
- * Cover for the Bachelor thesis card. Two clips take turns: each shows a
- * tracked face (landmark dots inside detection brackets) and its voice track.
- * A scan line passes over the face, then the prediction appears: REAL for
- * one clip, FAKE for the other.
- * Colours come from the site's theme; the animation pauses off screen and
- * shows a still frame when motion is reduced.
+ * Cover for the Bachelor thesis card: a flat illustration. Two people take
+ * turns in a video tile, each with their voice waveform underneath; an arrow
+ * points to the prediction for that clip (Real for the first, Fake for the
+ * second). Face, voice and prediction switch together. Both heads share the
+ * same size and position. The animation pauses off screen and shows the
+ * first clip still when motion is reduced.
  */
 
-type Point = [number, number];
+// Video tile and head geometry, shared by both people.
+const TILE = { x: 46, y: 18, w: 104, h: 120, r: 16 };
+const HEAD = { cx: 98, cy: 70, rx: 24, ry: 28 };
+const SHOULDERS =
+  "M56 140 C 58 114, 76 106, 98 106 C 120 106, 138 114, 140 140 Z";
+const NECK = { x: 90, y: 90, width: 16, height: 20 };
 
-interface Clip {
-  jaw: Point[];
-  brows: Point[];
-  eyes: Point[];
-  nose: Point[];
-  upperLip: Point[];
-  lowerLip: Point[];
-  /** Heights of the voice bars, left to right. */
-  bars: number[];
-}
+const BARS_FIRST = [5, 9, 15, 8, 19, 12, 6, 17, 10, 21, 7, 13, 9, 5, 3];
+const BARS_SECOND = [4, 7, 12, 18, 10, 6, 14, 20, 16, 8, 11, 5, 9, 6, 3];
 
-// Faces are drawn around (62, 73) and scaled up in the cover.
-const REAL_CLIP: Clip = {
-  jaw: [
-    [43, 64], [44.4, 73.9], [48.6, 82.4], [54.7, 88], [62, 90],
-    [69.3, 88], [75.4, 82.4], [79.6, 73.9], [81, 64],
-  ],
-  brows: [[49, 57.5], [53, 55.5], [57.5, 56.5], [66.5, 56.5], [71, 55.5], [75, 57.5]],
-  eyes: [[51.5, 62.5], [56, 62.5], [68, 62.5], [72.5, 62.5]],
-  nose: [[62, 63.5], [62, 68.5], [58.5, 74], [62, 75], [65.5, 74]],
-  upperLip: [[55.5, 81], [59, 80], [62, 80.5], [65, 80], [68.5, 81]],
-  lowerLip: [[59, 83.5], [62, 84.5], [65, 83.5]],
-  bars: [5, 9, 15, 8, 19, 12, 6, 17, 10, 21, 7, 13, 9, 5, 3],
-};
-
-// A second person. Same face outline and size as the first, so both crops
-// match; only the features differ (head turned slightly to the side).
-const FAKE_CLIP: Clip = {
-  jaw: REAL_CLIP.jaw,
-  brows: [[50.5, 56.5], [54.5, 55.5], [59, 56], [67.5, 56], [72, 55.5], [76, 56.5]],
-  eyes: [[53, 62.5], [57.5, 62.5], [68.5, 62.5], [73, 62.5]],
-  nose: [[63.5, 63.5], [64, 68.5], [60.5, 74], [64, 75], [67.5, 74]],
-  upperLip: [[57, 81], [60.5, 80], [63.5, 80.5], [66.5, 80], [70, 81]],
-  lowerLip: [[60.5, 83.5], [63.5, 84.5], [66.5, 83.5]],
-  bars: [4, 7, 12, 18, 10, 6, 14, 20, 16, 8, 11, 5, 9, 6, 3],
-};
-
-// Face centre and size in the cover.
-const FACE_X = 98;
-const FACE_Y = 82;
-const FACE_SCALE = 2.4;
-
-function Dots({ points }: { points: Point[] }) {
+function Wave({ bars }: { bars: number[] }) {
   return (
-    <>
-      {points.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={0.95} />
+    <g className="btp-wave">
+      {bars.map((h, i) => (
+        <rect
+          key={i}
+          x={40 + i * 8}
+          y={160 - h / 2}
+          width={4}
+          height={h}
+          rx={2}
+          style={{ animationDelay: `${-(i * 137) % 900}ms` }}
+        />
       ))}
-    </>
-  );
-}
-
-function Line({ points }: { points: Point[] }) {
-  return <polyline points={points.map(([x, y]) => `${x},${y}`).join(" ")} />;
-}
-
-function ClipArt({ clip, className }: { clip: Clip; className: string }) {
-  const { jaw, brows, eyes, nose, upperLip, lowerLip, bars } = clip;
-  return (
-    <g className={`btp-clip ${className}`}>
-      <g
-        className="btp-face"
-        transform={`translate(${FACE_X} ${FACE_Y}) scale(${FACE_SCALE}) translate(-62 -73)`}
-      >
-        <g className="btp-mesh">
-          <Line points={jaw} />
-          <Line points={brows.slice(0, 3)} />
-          <Line points={brows.slice(3)} />
-          <Line points={eyes.slice(0, 2)} />
-          <Line points={eyes.slice(2)} />
-          <Line points={[nose[0], nose[1], nose[3]]} />
-          <Line points={[nose[2], nose[3], nose[4]]} />
-          <Line points={upperLip} />
-        </g>
-        <Dots points={jaw} />
-        <Dots points={brows} />
-        <Dots points={eyes} />
-        <Dots points={nose} />
-        <Dots points={upperLip} />
-        <g className="btp-mouth">
-          <g className="btp-mesh">
-            <Line points={lowerLip} />
-          </g>
-          <Dots points={lowerLip} />
-        </g>
-      </g>
-      <g className="btp-wave">
-        {bars.map((h, i) => (
-          <rect
-            key={i}
-            x={FACE_X - 58 + i * 8}
-            y={162 - h / 2}
-            width={4}
-            height={h}
-            rx={2}
-            style={{ animationDelay: `${-(i * 137) % 900}ms` }}
-          />
-        ))}
-      </g>
     </g>
   );
 }
 
-function Verdict({ label, className }: { label: string; className: string }) {
+function Result({ real }: { real: boolean }) {
   return (
-    <g className={`btp-verdict ${className}`}>
-      <rect x={222} y={88} width={64} height={26} rx={13} />
-      <text x={254} y={105} textAnchor="middle">
-        {label}
+    <g className={real ? "btp-result btp-real" : "btp-result btp-fake"}>
+      <circle cx={222} cy={92} r={12} />
+      {real ? (
+        <path d="M216.5 92.5 L220.5 96.5 L227.5 88.5" />
+      ) : (
+        <path d="M217.5 87.5 L226.5 96.5 M226.5 87.5 L217.5 96.5" />
+      )}
+      <text x={242} y={97.5}>
+        {real ? "Real" : "Fake"}
       </text>
+    </g>
+  );
+}
+
+/** First person: short curly hair and round glasses. */
+function FirstPerson() {
+  return (
+    <>
+      <path d={SHOULDERS} className="btp-shirt-first" />
+      <rect {...NECK} rx={6} fill="#b97a45" />
+      <ellipse {...HEAD} fill="#c68642" />
+      <g fill="#2a2433">
+        <path d="M74 66 C 72 46, 84 38, 98 38 C 112 38, 124 46, 122 66 C 118 56, 110 51, 98 51 C 86 51, 78 56, 74 66 Z" />
+        <circle cx={78} cy={52} r={6.5} />
+        <circle cx={87} cy={44} r={7} />
+        <circle cx={98} cy={41} r={7} />
+        <circle cx={109} cy={44} r={7} />
+        <circle cx={118} cy={52} r={6.5} />
+      </g>
+      <g className="btp-glasses">
+        <circle cx={89} cy={72} r={6.5} />
+        <circle cx={107} cy={72} r={6.5} />
+        <path d="M95.5 72 H100.5" />
+      </g>
+      <circle cx={89} cy={72} r={2} fill="#2a2433" />
+      <circle cx={107} cy={72} r={2} fill="#2a2433" />
+      <ellipse cx={98} cy={88} rx={5} ry={2.4} fill="#7a3b2e" className="btp-mouth" />
+    </>
+  );
+}
+
+/** Second person: shoulder-length hair with a side fringe. */
+function SecondPerson() {
+  return (
+    <>
+      <path
+        d="M70 72 C 66 44, 82 36, 98 36 C 116 36, 130 46, 126 74 C 128 92, 126 104, 120 112 L 76 112 C 70 102, 68 90, 70 72 Z"
+        fill="#7b4a2e"
+      />
+      <path d={SHOULDERS} className="btp-shirt-second" />
+      <rect {...NECK} rx={6} fill="#e3b07a" />
+      <ellipse {...HEAD} fill="#f1c27d" />
+      <path
+        d="M74 66 C 74 46, 86 40, 100 40 C 114 40, 124 48, 122 64 C 112 62, 102 54, 98 46 C 94 56, 84 62, 74 66 Z"
+        fill="#7b4a2e"
+      />
+      <path d="M84.5 64 Q 89 62 93.5 64" className="btp-line btp-brow" />
+      <path d="M102.5 64 Q 107 62 111.5 64" className="btp-line btp-brow" />
+      <circle cx={89} cy={72} r={2.2} fill="#2a2433" />
+      <circle cx={107} cy={72} r={2.2} fill="#2a2433" />
+      <ellipse cx={98} cy={88} rx={6} ry={2.4} fill="#c0485a" className="btp-mouth" />
+    </>
+  );
+}
+
+function Clip({
+  className,
+  person,
+  bars,
+  real,
+}: {
+  className: string;
+  person: React.ReactNode;
+  bars: number[];
+  real: boolean;
+}) {
+  return (
+    <g className={`btp-clip ${className}`}>
+      <g clipPath="url(#btp-tile-clip)">{person}</g>
+      <Wave bars={bars} />
+      <Result real={real} />
     </g>
   );
 }
@@ -142,9 +141,6 @@ export function DeepfakeCover() {
     return () => observer.disconnect();
   }, []);
 
-  const left = FACE_X - 56;
-  const right = FACE_X + 56;
-
   return (
     <div
       ref={ref}
@@ -153,40 +149,29 @@ export function DeepfakeCover() {
     >
       <svg
         viewBox="0 0 320 192"
-        className="h-full w-full font-mono"
+        className="h-full w-full font-sans"
         role="img"
-        aria-label="Face and voice go into the detector, which predicts real or fake"
+        aria-label="A person's face and voice go into the detector, which says whether the clip is real or fake"
       >
         <defs>
-          <clipPath id="btp-face-clip">
-            <rect x={left} y={30} width={112} height={104} />
+          <clipPath id="btp-tile-clip">
+            <rect x={TILE.x} y={TILE.y} width={TILE.w} height={TILE.h} rx={TILE.r} />
           </clipPath>
-          <linearGradient id="btp-scan" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
-            <stop offset="0.85" stopColor="var(--primary)" stopOpacity="0.25" />
-            <stop offset="1" stopColor="var(--primary)" stopOpacity="0.9" />
-          </linearGradient>
         </defs>
 
-        <ClipArt clip={REAL_CLIP} className="btp-clip-real" />
-        <ClipArt clip={FAKE_CLIP} className="btp-clip-fake" />
-
-        <path
-          className="btp-bracket"
-          d={`M${left} 44 V30 H${left + 14} M${right - 14} 30 H${right} V44 M${right} 120 V134 H${right - 14} M${left + 14} 134 H${left} V120`}
+        <rect
+          x={TILE.x}
+          y={TILE.y}
+          width={TILE.w}
+          height={TILE.h}
+          rx={TILE.r}
+          className="btp-tile"
         />
 
-        <g clipPath="url(#btp-face-clip)">
-          <g className="btp-scan">
-            <rect x={left} y={10} width={112} height={20} fill="url(#btp-scan)" />
-          </g>
-        </g>
+        <Clip className="btp-clip-first" person={<FirstPerson />} bars={BARS_FIRST} real />
+        <Clip className="btp-clip-second" person={<SecondPerson />} bars={BARS_SECOND} real={false} />
 
-        {/* One arrow from the face and voice to the prediction */}
-        <path className="btp-arrow" d="M176 101 H210 M204 95 L210 101 L204 107" />
-
-        <Verdict label="REAL" className="btp-real" />
-        <Verdict label="FAKE" className="btp-fake" />
+        <path className="btp-arrow" d="M166 92 H198 M192 86 L198 92 L192 98" />
       </svg>
     </div>
   );

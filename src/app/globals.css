@@ -300,32 +300,44 @@
   --c-audio: #1e66f5;
   --c-real: #40a02b;
   --c-fake: #d20f39;
+  --c-shirt-2: #8839ef;
   background:
-    radial-gradient(circle at 32% 45%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
-    radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.8px, transparent 0.9px) 0 0 / 12px 12px,
+    radial-gradient(circle at 30% 45%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
     linear-gradient(160deg, var(--card), var(--muted));
 }
 .dark .btp-cover {
   --c-audio: #89b4fa;
   --c-real: #a6e3a1;
   --c-fake: #f38ba8;
+  --c-shirt-2: #cba6f7;
 }
-.btp-cover .btp-face circle {
+.btp-cover .btp-tile {
+  fill: color-mix(in oklab, var(--primary) 14%, var(--background));
+}
+.btp-cover .btp-shirt-first {
   fill: var(--primary);
 }
-.btp-cover .btp-mesh polyline {
-  fill: none;
-  stroke: var(--primary);
-  stroke-opacity: 0.35;
-  stroke-width: 0.5;
-  stroke-linejoin: round;
+.btp-cover .btp-shirt-second {
+  fill: var(--c-shirt-2);
 }
-.btp-cover .btp-bracket {
+.btp-cover .btp-glasses {
   fill: none;
-  stroke: var(--primary);
+  stroke: #2a2433;
+  stroke-width: 1.6;
+}
+.btp-cover .btp-line {
+  fill: none;
+  stroke: #2a2433;
   stroke-width: 1.6;
   stroke-linecap: round;
-  stroke-linejoin: round;
+}
+.btp-cover .btp-brow {
+  stroke-width: 1.3;
+}
+.btp-cover .btp-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btp-talk 0.4s ease-in-out infinite alternate;
 }
 .btp-cover .btp-wave rect {
   fill: var(--c-audio);
@@ -333,62 +345,59 @@
   transform-origin: center;
   animation: btp-bar 0.9s ease-in-out infinite alternate;
 }
-.btp-cover .btp-mouth {
-  animation: btp-talk 0.45s ease-in-out infinite alternate;
-}
 .btp-cover .btp-arrow {
   fill: none;
   stroke: var(--muted-foreground);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.btp-cover .btp-verdict text {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+.btp-cover .btp-result circle {
+  stroke-width: 1.6;
 }
-.btp-cover .btp-real rect {
-  fill: color-mix(in oklab, var(--c-real) 16%, var(--background));
+.btp-cover .btp-result path {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btp-cover .btp-result text {
+  font-size: 16px;
+  font-weight: 600;
+}
+.btp-cover .btp-real circle {
+  fill: color-mix(in oklab, var(--c-real) 18%, transparent);
   stroke: var(--c-real);
-  stroke-width: 1.2;
+}
+.btp-cover .btp-real path {
+  stroke: var(--c-real);
 }
 .btp-cover .btp-real text {
   fill: var(--c-real);
 }
-.btp-cover .btp-fake rect {
-  fill: color-mix(in oklab, var(--c-fake) 16%, var(--background));
+.btp-cover .btp-fake circle {
+  fill: color-mix(in oklab, var(--c-fake) 18%, transparent);
   stroke: var(--c-fake);
-  stroke-width: 1.2;
+}
+.btp-cover .btp-fake path {
+  stroke: var(--c-fake);
 }
 .btp-cover .btp-fake text {
   fill: var(--c-fake);
 }
 
 /*
- * One 8 s loop, 4 s per clip: the clip appears, the scan line passes over
- * the face, then the prediction appears (REAL for the first clip, FAKE
- * for the second). With reduced motion, the first clip and its REAL
- * prediction are shown still.
+ * One 8 s loop, 4 s per clip. Each clip's face, voice and prediction switch
+ * together. With reduced motion, the first clip is shown still.
  */
-.btp-cover .btp-clip-fake,
-.btp-cover .btp-fake {
+.btp-cover .btp-clip-second {
   opacity: 0;
 }
-.btp-cover .btp-clip-real {
+.btp-cover .btp-clip-first {
   animation: btp-clip-first 8s linear infinite;
 }
-.btp-cover .btp-clip-fake {
+.btp-cover .btp-clip-second {
   animation: btp-clip-second 8s linear infinite;
-}
-.btp-cover .btp-scan {
-  animation: btp-scan 4s linear infinite;
-}
-.btp-cover .btp-real {
-  animation: btp-real 8s linear infinite;
-}
-.btp-cover .btp-fake {
-  animation: btp-fake 8s linear infinite;
 }
 /* Off screen: hold every animation still. */
 .btp-cover:not([data-active]) * {
@@ -409,26 +418,11 @@
   50%, 97% { opacity: 1; }
   100% { opacity: 0; }
 }
-@keyframes btp-scan {
-  0% { transform: translateY(0); opacity: 1; }
-  55% { transform: translateY(124px); opacity: 1; }
-  57%, 100% { transform: translateY(124px); opacity: 0; }
-}
-@keyframes btp-real {
-  0%, 26% { opacity: 0; }
-  28%, 47% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-@keyframes btp-fake {
-  0%, 76% { opacity: 0; }
-  78%, 97% { opacity: 1; }
-  100% { opacity: 0; }
-}
 @keyframes btp-bar {
   from { transform: scaleY(0.35); }
   to { transform: scaleY(1); }
 }
 @keyframes btp-talk {
-  from { transform: translateY(0); }
-  to { transform: translateY(1.1px); }
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1.3); }
 }
