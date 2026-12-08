@@ -74,6 +74,11 @@ export interface Photo {
   column: 1 | 2 | 3 | "wide";
   /** Shape of the tile. The photo is cropped to fit it. */
   shape: "square" | "portrait" | "landscape" | "wide";
+  /**
+   * Which part of the photo to keep when a tile crops it, as a CSS
+   * object-position (e.g. "left", "30% 50%"). Default: the centre.
+   */
+  focus?: string;
 }
 
 export interface Section {
@@ -87,6 +92,8 @@ export interface Section {
 
 export interface Hobby {
   name: string;
+  /** Little move the word makes on hover or tap (see globals.css). */
+  move?: "takeoff" | "flash" | "swing" | "bounce" | "zoom" | "hop" | "wiggle";
   detail?: string;
   href?: string;
 }
@@ -260,13 +267,13 @@ export const DATA: {
   ],
 
   hobbies: [
-    { name: "Travelling" },
-    { name: "Photography" },
-    { name: "Cricket" },
-    { name: "Football" },
-    { name: "F1" },
-    { name: "Playing Sports" },
-    { name: "Foodie" },
+    { name: "Travelling", move: "takeoff" },
+    { name: "Photography", move: "flash" },
+    { name: "Cricket", move: "swing" },
+    { name: "Football", move: "bounce" },
+    { name: "F1", move: "zoom" },
+    { name: "Playing Sports", move: "hop" },
+    { name: "Foodie", move: "wiggle" },
   ],
 
   // Columns line up best when columns 1 and 3 each have two "square" photos
@@ -275,7 +282,7 @@ export const DATA: {
     { src: "/photos/snowy-park.jpg", alt: "Snow-covered park on a sunny winter day", column: 1, shape: "square" },
     { src: "/photos/coastal-lagoon.jpg", alt: "A lagoon and a long sandbar meeting the sea, seen from above", column: 1, shape: "square" },
     { src: "/photos/frozen-waterfall.jpg", alt: "Frozen waterfall between rocky cliffs", column: 2, shape: "portrait" },
-    { src: "/photos/pokemon-lanterns.jpg", alt: "Magikarp lanterns and a Gyarados lantern with Pikachu, glowing over a stream at night", column: 2, shape: "landscape" },
+    { src: "/photos/pokemon-lanterns.jpg", alt: "Magikarp lanterns and a Gyarados lantern with Pikachu, glowing over a stream at night", column: 2, shape: "landscape", focus: "left" },
     { src: "/photos/red-maple.jpg", alt: "Red autumn maple against a blue sky", column: 3, shape: "square" },
     { src: "/photos/lake-houseboats.jpg", alt: "Houseboats on a lake lined with palm trees", column: 3, shape: "square" },
     { src: "/photos/beach-rider.jpg", alt: "A horse rider crossing a wide sandy beach", column: "wide", shape: "wide" },

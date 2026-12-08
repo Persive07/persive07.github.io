@@ -39,6 +39,7 @@ function PhotoTile({
           src={photo.src}
           alt={photo.alt}
           loading="lazy"
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
           className={cn(
             "w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]",
             className

@@ -1,7 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { HobbyMarquee } from "@/components/hobby-marquee";
+import { HobbyWords } from "@/components/hobby-words";
 import { LogoImage } from "@/components/logo-image";
 import { RotatingWords } from "@/components/rotating-words";
 import { SectionHeader } from "@/components/section-header";
@@ -221,7 +221,7 @@ export default function Page() {
 
       <Section id="hobbies">
         <BlurFade inView delay={0.1}>
-          <HobbyMarquee hobbies={DATA.hobbies} />
+          <HobbyWords hobbies={DATA.hobbies} />
         </BlurFade>
       </Section>
 
