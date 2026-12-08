@@ -20,30 +20,43 @@ function Media({ project }: { project: Project }) {
   // Every frame has the same height beside the text: a 5:3 frame takes half
   // the row, and a narrower frame takes proportionally less.
   const width = `${((50 * aspect) / DEFAULT_ASPECT).toFixed(2)}%`;
+  const style = { aspectRatio: aspect, "--media-w": width } as React.CSSProperties;
+  const className =
+    "block w-full flex-none overflow-hidden rounded-xl border border-border md:w-[var(--media-w)]";
+  const content = project.cover ? (
+    project.cover
+  ) : project.image ? (
+    <img
+      src={project.image}
+      alt={project.title}
+      loading="lazy"
+      className={cn(
+        "h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]",
+        project.imagePosition === "top" ? "object-top" : "object-center"
+      )}
+    />
+  ) : (
+    <div className="h-full w-full bg-muted" />
+  );
+
+  // Without a link, the picture is just a picture.
+  if (!project.href) {
+    return (
+      <div style={style} className={className}>
+        {content}
+      </div>
+    );
+  }
   return (
     <a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${project.title}`}
-      style={{ aspectRatio: aspect, "--media-w": width } as React.CSSProperties}
-      className="block w-full flex-none overflow-hidden rounded-xl border border-border md:w-[var(--media-w)]"
+      style={style}
+      className={className}
     >
-      {project.cover ? (
-        project.cover
-      ) : project.image ? (
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className={cn(
-            "h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]",
-            project.imagePosition === "top" ? "object-top" : "object-center"
-          )}
-        />
-      ) : (
-        <div className="h-full w-full bg-muted" />
-      )}
+      {content}
     </a>
   );
 }
@@ -64,14 +77,18 @@ function Row({ project, index }: { project: Project; index: number }) {
       <Media project={project} />
       <div className="min-w-0 flex-1">
         <h3 className="font-serif text-[22px] font-medium leading-tight tracking-tight text-foreground">
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-primary"
-          >
-            {project.title}
-          </a>
+          {project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary"
+            >
+              {project.title}
+            </a>
+          ) : (
+            project.title
+          )}
         </h3>
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
           {label.map((part, i) => (

@@ -1,6 +1,10 @@
 import type { ComponentType, ReactNode } from "react";
 import { DeepfakeCover } from "@/components/deepfake-cover";
 import { DEEPFAKE_COVER_ASPECT } from "@/components/deepfake-cover-shape";
+import {
+  SEGMENTATION_COVER_ASPECT,
+  SegmentationCover,
+} from "@/components/segmentation-cover";
 import { Icons } from "@/components/icons";
 import { FileTextIcon } from "lucide-react";
 
@@ -47,8 +51,8 @@ export interface Project {
   title: string;
   dates: string;
   description: string;
-  /** Main link (image and title). */
-  href: string;
+  /** Main link (image and title). Leave out when there is nothing to link to. */
+  href?: string;
   /** Image in /public shown beside the text. */
   image?: string;
   /** A custom illustration shown instead of the image. */
@@ -193,7 +197,7 @@ export const DATA: {
       logoUrl: "/hanyang.png",
       logoFill: true,
       description:
-        "Developed a novel multi-dimensional Interval Type-2 Fuzzy C-Means algorithm to handle uncertainty in high-dimensional data. I extended the EIASC algorithm with random projections for type reduction and engineered a symmetry-breaking mechanism to escape saddle points. It reduced time complexity while reaching 83.45% accuracy on the 60-D Sonar dataset and up to 99.33% in image segmentation.",
+        "Developed a new multi-dimensional interval type-2 fuzzy C-means algorithm for clustering uncertain, high-dimensional data (more under Projects).",
     },
   ],
 
@@ -227,6 +231,15 @@ export const DATA: {
           icon: <FileTextIcon className="size-3" />,
         },
       ],
+    },
+    {
+      title: "Multi-Dimensional Interval Type-2 Fuzzy C-Means",
+      dates: "Dec 2025 – Jan 2026 · Research Internship",
+      description:
+        "A fuzzy clustering algorithm for uncertain, high-dimensional data. Standard interval type-2 fuzzy C-means handles each feature separately, which treats every cluster as an upright box and ignores how features relate. Ours handles all features together, so it follows each cluster's real shape: 83.45% on the 60-dimensional Sonar dataset, up to 99.33% on image segmentation, and lower time complexity.",
+      cover: <SegmentationCover />,
+      aspect: SEGMENTATION_COVER_ASPECT,
+      links: [],
     },
     {
       title: "JPMorganChase Code for Good: 1st Place",
