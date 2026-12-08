@@ -11,13 +11,13 @@ export const SEGMENTATION_COVER_ASPECT = 260 / 192;
 
 const W = 260;
 const H = 192;
-// Where the line splits the scene: right of the road's dashed centre line,
-// so the photo side keeps the road's detail and the road still crosses
-// over to the segmented side.
-const SPLIT = 150;
+// The line splits the scene exactly in half. The road sits a little left of
+// centre, so its dashed line stays on the photo side and the road still
+// crosses over to the segmented side.
+const SPLIT = W / 2;
 
 const HILLS = "M0 92 C 40 76, 80 80, 120 90 C 160 78, 210 72, 260 88 V104 H0 Z";
-const ROAD = "122,98 138,98 200,192 60,192";
+const ROAD = "108,98 124,98 180,192 40,192";
 
 // Pines as [x, base, height, half-width], left and right of the road.
 const TREES: [number, number, number, number][] = [
@@ -72,9 +72,9 @@ function Photo() {
       ))}
       <polygon points={ROAD} fill="url(#seg-road)" />
       <line
-        x1={130}
+        x1={116}
         y1={104}
-        x2={130}
+        x2={110}
         y2={H}
         stroke="#f2f2f2"
         strokeWidth={2}
