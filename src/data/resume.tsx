@@ -275,7 +275,7 @@ export const DATA: {
     { src: "/photos/snowy-park.jpg", alt: "Snow-covered park on a sunny winter day", column: 1, shape: "square" },
     { src: "/photos/coastal-lagoon.jpg", alt: "A lagoon and a long sandbar meeting the sea, seen from above", column: 1, shape: "square" },
     { src: "/photos/frozen-waterfall.jpg", alt: "Frozen waterfall between rocky cliffs", column: 2, shape: "portrait" },
-    { src: "/photos/lantern-stream.jpg", alt: "Glowing lanterns reflected in a stream at night", column: 2, shape: "landscape" },
+    { src: "/photos/pokemon-lanterns.jpg", alt: "Magikarp lanterns and a Gyarados lantern with Pikachu, glowing over a stream at night", column: 2, shape: "landscape" },
     { src: "/photos/red-maple.jpg", alt: "Red autumn maple against a blue sky", column: 3, shape: "square" },
     { src: "/photos/lake-houseboats.jpg", alt: "Houseboats on a lake lined with palm trees", column: 3, shape: "square" },
     { src: "/photos/beach-rider.jpg", alt: "A horse rider crossing a wide sandy beach", column: "wide", shape: "wide" },
