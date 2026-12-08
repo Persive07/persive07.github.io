@@ -109,7 +109,7 @@ function Row({ project, index }: { project: Project; index: number }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-[13px] font-semibold text-primary"
+                className="link-fill group inline-flex items-center gap-1 text-[13px] font-semibold text-primary"
               >
                 {link.type}
                 <ArrowUpRight

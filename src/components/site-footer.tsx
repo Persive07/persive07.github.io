@@ -25,7 +25,7 @@ const BUILT_ISO = new Intl.DateTimeFormat("en-CA", {
 }).format(BUILT_AT);
 
 const LINK_CLASS =
-  "inline-flex items-center rounded-sm text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "link-fill group inline-flex items-center text-[13px] font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function SiteFooter() {
   const links = [

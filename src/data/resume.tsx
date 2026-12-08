@@ -176,7 +176,7 @@ export const DATA: {
       logoUrl: "/iitg.png",
       logoFill: true,
       description:
-        "Bachelor thesis: researching how to build a lightweight detector for multimodal deepfakes that works on unseen generators.",
+        "Bachelor thesis: building a lightweight detector for audio-visual deepfakes that still works on generators it never saw in training.",
     },
     {
       id: "google",
@@ -186,7 +186,7 @@ export const DATA: {
       dates: "May 2026 – Jul 2026",
       logoUrl: "/google.svg",
       description:
-        "Migrated the internal notification infrastructure to a centralized API endpoint. I created a new gRPC API, refactored legacy event handlers into a single routing layer, and added security policies and telemetry, cutting incoming traffic by 85% while preserving low-level event handling. I also wrote the production test plan and end-to-end integration tests, and shipped the migration and deprecation safely behind feature flags.",
+        "Moved an internal notification system onto a new centralized gRPC API, cutting incoming traffic by 85%, and shipped the migration safely behind feature flags.",
     },
     {
       id: "hanyang",

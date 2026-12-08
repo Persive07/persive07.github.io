@@ -83,7 +83,7 @@ export function CopyEmailButton({
         </span>
         <span
           aria-hidden
-          className={`col-start-1 row-start-1 text-primary transition-opacity duration-200 ${copied ? "opacity-100" : "opacity-0"}`}
+          className={`col-start-1 row-start-1 text-primary transition-opacity duration-200 group-hover:text-current ${copied ? "opacity-100" : "opacity-0"}`}
         >
           Copied
         </span>

@@ -244,6 +244,26 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Links that fill with teal on hover (project links, footer links,   */
+/* links written inside text)                                          */
+/* ------------------------------------------------------------------ */
+.link-fill {
+  border-radius: 3px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+/* Only with a real mouse, so the fill doesn't stay stuck after a tap. */
+@media (hover: hover) {
+  .link-fill:hover {
+    background-color: var(--primary);
+    color: var(--background);
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Light that sweeps across text (the HP line under the description)  */
 /* ------------------------------------------------------------------ */
 .shimmer-text {
