@@ -5,8 +5,8 @@ import type { Hobby } from "@/data/resume";
 
 /*
  * Hobbies as plain words, all visible at once, centred, with a thin line
- * between neighbours (like the interests list). Each word does a small move
- * of its own on hover, or on tap on phones (see .hobby-words in globals.css).
+ * between neighbours (like the interests list; see .hobby-words in
+ * globals.css).
  *
  * A line is drawn only between words on the same row: after layout, the
  * first word of every row is marked with data-row-start, which hides its
@@ -40,13 +40,6 @@ export function HobbyWords({ hobbies }: { hobbies: Hobby[] }) {
     return () => observer.disconnect();
   }, []);
 
-  // Tap (or click) replays the word's move; it stops when the move ends.
-  const play = (word: HTMLElement) => {
-    word.removeAttribute("data-play");
-    void word.offsetWidth; // restart the animation if it is already set
-    word.setAttribute("data-play", "");
-  };
-
   return (
     <ul
       ref={listRef}
@@ -54,14 +47,7 @@ export function HobbyWords({ hobbies }: { hobbies: Hobby[] }) {
     >
       {hobbies.map((hobby) => (
         <li key={hobby.name}>
-          <span
-            className="hobby-word"
-            data-move={hobby.move}
-            onClick={(e) => play(e.currentTarget)}
-            onAnimationEnd={(e) => e.currentTarget.removeAttribute("data-play")}
-          >
-            {hobby.name}
-          </span>
+          {hobby.name}
         </li>
       ))}
     </ul>

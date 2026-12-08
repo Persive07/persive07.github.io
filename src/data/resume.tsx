@@ -92,8 +92,6 @@ export interface Section {
 
 export interface Hobby {
   name: string;
-  /** Little move the word makes on hover or tap (see globals.css). */
-  move?: "takeoff" | "flash" | "swing" | "bounce" | "zoom" | "hop" | "wiggle";
   detail?: string;
   href?: string;
 }
@@ -204,7 +202,7 @@ export const DATA: {
       logoUrl: "/hanyang.png",
       logoFill: true,
       description:
-        "Developed a new multi-dimensional interval type-2 fuzzy C-means algorithm for clustering uncertain, high-dimensional data (more under Projects).",
+        "Developed a new multi-dimensional interval type-2 fuzzy C-means algorithm for clustering uncertain, high-dimensional data.",
     },
   ],
 
@@ -267,13 +265,13 @@ export const DATA: {
   ],
 
   hobbies: [
-    { name: "Travelling", move: "takeoff" },
-    { name: "Photography", move: "flash" },
-    { name: "Cricket", move: "swing" },
-    { name: "Football", move: "bounce" },
-    { name: "F1", move: "zoom" },
-    { name: "Playing Sports", move: "hop" },
-    { name: "Foodie", move: "wiggle" },
+    { name: "Travelling" },
+    { name: "Photography" },
+    { name: "Cricket" },
+    { name: "Football" },
+    { name: "F1" },
+    { name: "Playing Sports" },
+    { name: "Foodie" },
   ],
 
   // Columns line up best when columns 1 and 3 each have two "square" photos

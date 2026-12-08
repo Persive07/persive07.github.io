@@ -327,7 +327,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Hobbies as words with a small move each (src/components/hobby-words) */
+/* Hobbies as words (src/components/hobby-words)                       */
 /* ------------------------------------------------------------------ */
 .hobby-words {
   --hobby-gap: 22px;
@@ -358,76 +358,6 @@
   width: 1px;
   background: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
 }
-.hobby-word {
-  display: inline-block;
-  cursor: default;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.2s ease;
-}
-@media (hover: hover) {
-  .hobby-word:hover {
-    color: var(--primary);
-  }
-}
-.hobby-word[data-play] {
-  color: var(--primary);
-}
-@media (prefers-reduced-motion: no-preference) {
-  @media (hover: hover) {
-    .hobby-word:hover {
-      animation: var(--hobby-move) 0.7s ease-out;
-    }
-  }
-  .hobby-word[data-play] {
-    animation: var(--hobby-move) 0.7s ease-out;
-  }
-}
-.hobby-word[data-move="takeoff"] { --hobby-move: hobby-takeoff; }
-.hobby-word[data-move="flash"] { --hobby-move: hobby-flash; }
-.hobby-word[data-move="swing"] { --hobby-move: hobby-swing; transform-origin: 0% 100%; }
-.hobby-word[data-move="bounce"] { --hobby-move: hobby-bounce; }
-.hobby-word[data-move="zoom"] { --hobby-move: hobby-zoom; }
-.hobby-word[data-move="hop"] { --hobby-move: hobby-hop; transform-origin: 50% 100%; }
-.hobby-word[data-move="wiggle"] { --hobby-move: hobby-wiggle; }
-
-/* Travelling: lifts off like a plane, then lands. */
-@keyframes hobby-takeoff {
-  40% { transform: translate(7px, -7px) rotate(-5deg); }
-}
-/* Photography: a camera flash. */
-@keyframes hobby-flash {
-  12% { text-shadow: 0 0 14px var(--primary), 0 0 2px var(--primary); }
-}
-/* Cricket: a bat swing. */
-@keyframes hobby-swing {
-  35% { transform: rotate(-9deg); }
-  70% { transform: rotate(3deg); }
-}
-/* Football: a ball bouncing. */
-@keyframes hobby-bounce {
-  30% { transform: translateY(-9px); }
-  55% { transform: translateY(0); }
-  75% { transform: translateY(-4px); }
-}
-/* F1: zooms forward and brakes. */
-@keyframes hobby-zoom {
-  35% { transform: translateX(10px) skewX(-16deg); }
-  65% { transform: translateX(-2px) skewX(4deg); }
-}
-/* Playing sports: crouch and jump. */
-@keyframes hobby-hop {
-  20% { transform: scale(1.06, 0.9); }
-  50% { transform: translateY(-8px) scale(0.97, 1.05); }
-  80% { transform: scale(1.03, 0.96); }
-}
-/* Foodie: a happy wiggle. */
-@keyframes hobby-wiggle {
-  20% { transform: rotate(-5deg); }
-  40% { transform: rotate(5deg); }
-  60% { transform: rotate(-3deg); }
-  80% { transform: rotate(2deg); }
-}
-
 /* ------------------------------------------------------------------------ */
 /* Bachelor thesis cover (src/components/deepfake-cover.tsx)                */
 /* ------------------------------------------------------------------------ */
