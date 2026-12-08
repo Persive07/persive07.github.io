@@ -273,7 +273,7 @@ export const DATA: {
   // and column 2 has one "portrait" photo above one "landscape" photo.
   photos: [
     { src: "/photos/snowy-park.jpg", alt: "Snow-covered park on a sunny winter day", column: 1, shape: "square" },
-    { src: "/photos/winter-grass.jpg", alt: "Dry winter grass under bare trees", column: 1, shape: "square" },
+    { src: "/photos/coastal-lagoon.jpg", alt: "A lagoon and a long sandbar meeting the sea, seen from above", column: 1, shape: "square" },
     { src: "/photos/frozen-waterfall.jpg", alt: "Frozen waterfall between rocky cliffs", column: 2, shape: "portrait" },
     { src: "/photos/lantern-stream.jpg", alt: "Glowing lanterns reflected in a stream at night", column: 2, shape: "landscape" },
     { src: "/photos/red-maple.jpg", alt: "Red autumn maple against a blue sky", column: 3, shape: "square" },
